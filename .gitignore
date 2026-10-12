@@ -1,0 +1,16 @@
+.claude
+.codex
+.cursor
+.gemini
+.impeccable
+.serena
+
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor / OS
+.DS_Store
+*.log
