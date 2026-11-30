@@ -1,8 +1,14 @@
 @import 'tailwindcss';
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --font-sans: 'Geist', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Cool slate scale */
   --color-background: #f8fafc;
@@ -14,15 +20,30 @@
 
   /* Emerald accent */
   --color-accent: #059669;
-  --color-accent-hover: #047857;
   --color-accent-surface: #ecfdf5;
-  /* AA-safe emerald for text and filled badges (5.48:1 on white) */
   --color-accent-strong: #047857;
+  --color-accent-hover: #047857;
+
   /* Error state */
   --color-error-bg: #fef2f2;
   --color-error-border: #fecaca;
-  --color-error: #dc2626;
+  --color-error: #b91c1c;
   --color-error-dot: #ef4444;
+
+  /* Depth Tier */
+  --shadow-depth-hover: 0 14px 30px -10px rgba(5, 150, 105, 0.22);
+  --shadow-depth-lift: 0 20px 40px -15px rgba(15, 23, 42, 0.10);
+  --shadow-glow-emerald: 0 0 32px -4px rgba(5, 150, 105, 0.25);
+  --shadow-ring: 0 0 0 3px rgba(5, 150, 105, 0.25);
+
+  /* Decorative */
+  --color-grid-line: rgba(5, 150, 105, 0.08);
+  --color-orb: rgba(5, 150, 105, 0.12);
+  --color-hairline: rgba(5, 150, 105, 0.22);
+
+  /* Radius */
+  --radius-card: 1.125rem;
+  --radius-chip: 0.625rem;
 }
 
 @layer base {
@@ -34,11 +55,39 @@
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  :root {
+    caret-color: var(--color-accent);
+  }
+
+  html {
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border: 2px solid var(--color-background);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -47,3 +96,99 @@
   }
 }
 
+@layer components {
+  /* Card depth tier */
+  .client-card {
+    position: relative;
+    border-radius: var(--radius-card);
+    transition: transform 240ms var(--ease-out-expo), border-color 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo);
+  }
+
+  .client-card[data-active='true']:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-depth-hover), var(--shadow-depth-lift);
+    border-color: rgba(5, 150, 105, 0.5);
+  }
+
+  .client-card.pressed[data-active='true']::after {
+    animation: ignite 360ms var(--ease-out-expo);
+  }
+
+  /* Keycap badge */
+  .keycap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding-inline: 0.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-chip);
+    background: var(--color-background);
+    color: var(--color-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+    transition: color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo);
+  }
+
+  .client-card[data-active='true'] .keycap {
+    border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+    background: var(--color-accent-surface);
+    color: var(--color-accent-strong);
+  }
+
+  .client-card[data-active='true']:hover .keycap,
+  .client-card[data-active='true']:focus-visible .keycap {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  /* Glow orbs */
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(64px);
+    pointer-events: none;
+  }
+}
+
+@keyframes ignite {
+  0% { opacity: 1; transform: scale(1); border-color: var(--color-accent); }
+  100% { opacity: 0; transform: scale(1.04); border-color: var(--color-accent); }
+}
+
+@keyframes beacon-settle {
+  0% { transform: scale(0.8); opacity: 0.55; }
+  55% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.beacon-settle {
+  animation: beacon-settle 520ms var(--ease-out-expo) 1;
+}
+
+.heartbeat {
+  animation: heartbeat 600ms var(--ease-out-expo) infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .client-card[data-active='true']:hover { transform: none !important; }
+  .heartbeat { animation: heartbeat 1200ms var(--ease-out-expo) infinite !important; }
+}

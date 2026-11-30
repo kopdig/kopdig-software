@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { CONFIG } from '../config'
 
 type Status = 'unknown' | 'ok' | 'error'
@@ -6,14 +6,17 @@ type Status = 'unknown' | 'ok' | 'error'
 interface State {
   status: Status
   lastChecked?: string
+  loading?: boolean
 }
 
-export function useHealthStatus(): State {
-  const [state, setState] = useState<State>({ status: 'unknown' })
+export function useHealthStatus(): State & { refetch: () => void } {
+  const [state, setState] = useState<State>({
+    status: 'unknown',
+    // A live probe is already in flight when auto-fetch is enabled.
+    loading: CONFIG.ENABLE_HEALTH_FETCH,
+  })
 
-  useEffect(() => {
-    if (!CONFIG.ENABLE_HEALTH_FETCH) return
-
+  const runProbe = useCallback(() => {
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 5000)
 
@@ -33,13 +36,22 @@ export function useHealthStatus(): State {
       .catch(() => {
         setState({ status: 'error', lastChecked: new Date().toISOString() })
       })
-      .finally(() => clearTimeout(timeout))
-
-    return () => {
-      clearTimeout(timeout)
-      controller.abort()
-    }
+      .finally(() => {
+        clearTimeout(timeout)
+        setState((prev) => ({ ...prev, loading: false }))
+      })
   }, [])
 
-  return state
+  useEffect(() => {
+    if (!CONFIG.ENABLE_HEALTH_FETCH) return
+    runProbe()
+  }, [runProbe])
+
+  const refetch = useCallback(() => {
+    // Manual retry is always allowed, even when auto-fetch is disabled.
+    setState((prev) => ({ ...prev, loading: true }))
+    runProbe()
+  }, [runProbe])
+
+  return { ...state, refetch }
 }

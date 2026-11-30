@@ -59,7 +59,7 @@ export function SmartphoneIcon() {
   )
 }
 
-export function ArrowUpRightIcon() {
+export function RefreshIcon() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -69,11 +69,13 @@ export function ArrowUpRightIcon() {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4"
+      className="h-3.5 w-3.5"
       aria-hidden="true"
     >
-      <path d="M7 7h10v10" />
-      <path d="M7 17 17 7" />
+      <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+      <path d="M3 21v-5h5" />
     </svg>
   )
 }
