@@ -8,10 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "oxlint src",
-    "dev:vite": "vite",
-    "build:vite": "tsc --noEmit && vite build",
-    "preview:vite": "vite preview"
+    "lint": "oxlint src"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -32,16 +29,13 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.95.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~7.0.2",
-    "vite": "^8.3.0"
+    "typescript": "~7.0.2"
   },
   "browserslist": [
     "chrome >= 111",
