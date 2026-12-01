@@ -1,60 +1,148 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { CONFIG } from './config'
-import { ClientCard } from './components/ClientCard'
-import { HealthWidget } from './components/HealthWidget'
-import { MonitorIcon, SmartphoneIcon, StoreIcon } from './components/icons'
-/** Year for copyright footer, computed once at module load. */
-const YEAR = new Date().getFullYear()
+import { useHealthStatus } from './hooks/useHealthStatus'
+import { useNow } from './hooks/useNow'
+import { useShopMotion } from './hooks/useShopMotion'
+import { CLIENTS, type ClientKey, type ClientSpec } from './lib/clients'
+import { deriveHealthView } from './lib/health-view'
+import { ShortcutSwitch, Titleblock } from './components/storefront/Header'
+import { Awning, Bay, Floor, Pavement, Sign, StatePlate } from './components/storefront/Facade'
+import { InfoBoard } from './components/storefront/InfoBoard'
+import { Notice } from './components/storefront/Notice'
+import { NoticeBoard } from './components/storefront/NoticeBoard'
+import './components/storefront/storefront.css'
+
+const FLASH_MS = 380
+const CLOCK_TICK_MS = 60_000
+// The key hint only makes sense when at least one client can actually open.
+const ANY_CONFIGURED = CLIENTS.some((client) => client.url.trim().length > 0)
+
+interface Announcement {
+  id: number
+  text: string
+}
+
+function isEditable(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  )
+}
 
 export default function App() {
+  const health = useHealthStatus()
+  const { refetch, loading } = health
+  const now = useNow(CLOCK_TICK_MS)
+  const view = deriveHealthView(health, CONFIG.ENABLE_HEALTH_FETCH, now)
+  const pageRef = useRef<HTMLElement>(null)
+  useShopMotion(pageRef, view.key)
+
+  const [shortcutsOn, setShortcutsOn] = useState(true)
+  const [pressedKey, setPressedKey] = useState<ClientKey | null>(null)
+  // A new id remounts the text node, so a repeated message is announced again.
+  const [announcement, setAnnouncement] = useState<Announcement>({ id: 0, text: '' })
+  const flashTimer = useRef<number | undefined>(undefined)
+
+  const press = useCallback((client: ClientSpec, text: string) => {
+    window.clearTimeout(flashTimer.current)
+    setPressedKey(client.key)
+    setAnnouncement((prev) => ({ id: prev.id + 1, text }))
+    flashTimer.current = window.setTimeout(() => setPressedKey(null), FLASH_MS)
+  }, [])
+
+  useEffect(() => () => window.clearTimeout(flashTimer.current), [])
+
+  // Mouse or keyboard activation of a configured link.
+  const activate = useCallback(
+    (client: ClientSpec) => press(client, `Membuka ${client.title} di tab baru.`),
+    [press],
+  )
+
+  // Keyboard launch clicks the same anchor as a mouse, so both paths share one announcement.
+  const launch = useCallback(
+    (client: ClientSpec) => {
+      const anchor = document.querySelector<HTMLAnchorElement>(`a[data-client="${client.key}"]`)
+      if (anchor) {
+        anchor.click()
+        return
+      }
+      press(client, `${client.title} belum tersedia. Hubungi admin cabang.`)
+    },
+    [press],
+  )
+
+  useEffect(() => {
+    if (!shortcutsOn) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.repeat ||
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey ||
+        isEditable(event.target)
+      ) {
+        return
+      }
+      const client = CLIENTS.find((c) => c.key === event.key)
+      if (client) {
+        event.preventDefault()
+        launch(client)
+        return
+      }
+      if ((event.key === 'r' || event.key === 'R') && !loading) {
+        event.preventDefault()
+        refetch()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [shortcutsOn, launch, loading, refetch])
+
+  const toggleShortcuts = useCallback(() => setShortcutsOn((on) => !on), [])
+
   return (
-    <main className="min-h-screen bg-background px-6 py-10 sm:px-10">
-      <div className="mx-auto max-w-4xl">
-        <header className="mb-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent text-white">
-            <StoreIcon />
+    <>
+      <main className="page" ref={pageRef}>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="top">
+            <div className="top__inner">
+              <Titleblock />
+              <Sign />
+              <ShortcutSwitch on={shortcutsOn} onToggle={toggleShortcuts} />
+            </div>
           </div>
-          <div>
-            <p className="text-[11px] font-bold tracking-widest text-accent-strong uppercase">
-              KOPDIG
-            </p>
-            <p className="text-sm font-semibold text-foreground">Portal Perangkat</p>
+          <div className="front">
+            <div className="front__inner">
+              <div className="rail" aria-hidden="true" />
+              <Awning />
+              <StatePlate view={view} />
+              <div className="bays">
+                <InfoBoard view={view} shortcutsOn={shortcutsOn} onRetry={refetch} />
+                {CLIENTS.map((client) => (
+                  <Bay key={client.key} variant={client.key === '1' ? 'door' : 'window'}>
+                    <Notice
+                      client={client}
+                      pressed={pressedKey === client.key}
+                      shortcutsOn={shortcutsOn}
+                      onActivate={activate}
+                    />
+                  </Bay>
+                ))}
+              </div>
+            </div>
           </div>
-        </header>
-
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Koperasi Digital
-        </h1>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-secondary">
-          Satu portal untuk semua perangkat KOPDIG. Pilih klien sesuai perangkat Anda.
+          <Pavement showHint={shortcutsOn && ANY_CONFIGURED} />
+        </section>
+        <NoticeBoard />
+        <p className="sr-only" aria-live="polite" aria-atomic="true">
+          <span key={announcement.id}>{announcement.text}</span>
         </p>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <ClientCard
-            title="Web"
-            description="Dashboard admin, POS kasir, dan laporan. Jalankan di browser."
-            icon={<StoreIcon />}
-            url={CONFIG.WEB_URL}
-          />
-          <ClientCard
-            title="Desktop"
-            description="Aplikasi kasir offline-first untuk terminal kasir."
-            icon={<MonitorIcon />}
-            url={CONFIG.DESKTOP_URL}
-          />
-          <ClientCard
-            title="Mobile"
-            description="Pantau transaksi dan stok dari HP."
-            icon={<SmartphoneIcon />}
-            url={CONFIG.MOBILE_URL}
-          />
-        </div>
-
-        <HealthWidget />
-
-        <footer className="mt-12 border-t border-border pt-4 text-center text-xs text-secondary">
-          © {YEAR} KOPDIG. Hub Portal
-        </footer>
-      </div>
-    </main>
+      </main>
+      <Floor />
+    </>
   )
 }

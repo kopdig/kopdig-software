@@ -1,0 +1,1597 @@
+/* KOPDIG hub storefront. Tokens and faces are defined in src/index.css. */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  font: 700 14px/1 var(--font-type);
+}
+
+/* Touch: no grey flash over the paper, and no double-tap zoom on the controls. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Headings break evenly and running text avoids a lone last word (ignored where unsupported). */
+h1,
+h2,
+h3,
+.help p {
+  text-wrap: balance;
+}
+
+.lead,
+.role p,
+.rule p,
+.memo__text,
+.flyer__body p {
+  text-wrap: pretty;
+}
+
+/* Phosphor glyphs are filled paths that follow currentColor. */
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Hero: sky band over the facade, pavement at the foot */
+.hero {
+  position: relative;
+  min-height: 900px;
+  overflow: clip;
+  background: var(--sky);
+}
+
+.top {
+  height: 238px;
+}
+
+.top__inner,
+.front__inner {
+  position: relative;
+  width: min(1328px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.top__inner {
+  height: 100%;
+}
+
+.titleblock {
+  position: absolute;
+  top: 34px;
+  left: 16px;
+}
+
+.titleblock h1 {
+  margin: 0;
+  font: 900 49px/1.06 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lead {
+  max-width: 24ch;
+  margin: 16px 0 0;
+  font: 400 16px/1.45 var(--font-type);
+}
+
+.keys {
+  position: absolute;
+  top: 40px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.keys__chips {
+  display: flex;
+  gap: 8px;
+}
+
+.keys__chips kbd {
+  color: var(--ink);
+  transition: opacity 180ms var(--ease-out);
+}
+
+.keys.is-off .keys__chips kbd {
+  opacity: 0.35;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 14px/1 var(--font-display);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--act);
+  transition: background-color 180ms var(--ease-out);
+}
+
+.switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 21px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: left 180ms var(--ease-out);
+}
+
+.switch[aria-checked='false'] .switch__track {
+  background: var(--unk);
+}
+
+.switch[aria-checked='false'] .switch__knob {
+  left: 3px;
+}
+
+.switch__state {
+  min-width: 2.6em;
+  font-weight: 700;
+}
+
+/* Sign board with two lamps */
+.sign {
+  position: absolute;
+  top: 142px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 700px;
+  max-width: calc(100% - 32px);
+  height: 96px;
+  padding: 0 34px;
+  border-radius: 12px;
+  background: var(--deep);
+  color: var(--white);
+  box-shadow: inset 0 0 0 12px var(--deep), inset 0 0 0 14px oklch(0.8 0.06 165);
+}
+
+.sign__name {
+  margin: 0;
+  font: 900 61px/1 var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.sign__sub {
+  margin: 0;
+  font: 700 12px/1.6 var(--font-display);
+  letter-spacing: 0.18em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.lamp {
+  position: absolute;
+  top: -40px;
+  width: 28px;
+  height: 40px;
+}
+
+.lamp::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  width: 4px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--glass);
+}
+
+.lamp::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 18px;
+  background: var(--glass);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.lamp--l {
+  left: calc(50% - 164px);
+}
+
+.lamp--r {
+  left: calc(50% + 136px);
+}
+
+/* Front: rail, awning, bays on the wall */
+.front {
+  position: relative;
+  background: var(--wall);
+}
+
+.rail {
+  height: 14px;
+  background: var(--deep);
+}
+
+.awning {
+  display: block;
+  width: 100%;
+  height: 124px;
+}
+
+.awning__shade {
+  fill: var(--shade);
+}
+
+.awning__shade-2 {
+  fill: var(--shade-2);
+}
+
+.awning__a {
+  fill: var(--brand);
+}
+
+.awning__b {
+  fill: var(--paper);
+}
+
+.bays {
+  position: relative;
+  display: grid;
+  grid-template-columns: 252px repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 26px;
+  padding: 16px 31px 0 19px;
+}
+
+.bay {
+  position: relative;
+  min-width: 0;
+}
+
+.bay__frame {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--deep);
+}
+
+.bay__glass {
+  position: relative;
+  min-height: 284px;
+  padding: 12px 8px 0;
+  border-radius: 3px;
+  background: var(--glass);
+}
+
+.bay--door .bay__glass {
+  min-height: 286px;
+}
+
+.bay__glint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: oklch(1 0 0 / 0.07);
+  pointer-events: none;
+}
+
+.bay__panel {
+  position: relative;
+  height: 78px;
+  background: var(--door);
+}
+
+.bay__panel::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 20px;
+  background: var(--kick);
+}
+
+.bay__handle {
+  position: absolute;
+  top: 14px;
+  right: 19px;
+  width: 12px;
+  height: 52px;
+  border-radius: 6px;
+  background: var(--handle);
+}
+
+.bay__sill {
+  height: 10px;
+  margin: 0 -8px;
+  border-radius: 2px;
+  background: var(--frame-2);
+}
+
+.bay__riser {
+  position: relative;
+  height: 70px;
+  background: var(--riser);
+}
+
+.bay__riser svg,
+.pave__tiles,
+.floor__tiles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bay__riser path {
+  fill: none;
+  stroke: var(--riser-line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Board on the left bay: yellow memo on felt */
+.board {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  width: 252px;
+  height: 308px;
+  border: 8px solid var(--frame);
+  outline: 1px solid var(--frame-2);
+  border-radius: 6px;
+  background: var(--felt);
+}
+
+.board__title {
+  height: 30px;
+  margin: 0;
+  background: var(--act);
+  color: var(--white);
+  font: 800 12px/30px var(--font-display);
+  letter-spacing: 0.26em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.memo {
+  position: relative;
+  margin: auto 10px;
+  padding: 18px 14px 12px;
+  background: var(--yellow);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 7px 10px -6px oklch(0.1 0 0 / 0.55);
+  rotate: 0.5deg;
+}
+
+.memo__title {
+  margin: 0 0 8px;
+  font: 700 12px/1.2 var(--font-type);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.memo__stamp {
+  margin: 0;
+}
+
+.memo__text {
+  margin: 8px 0 0;
+  font: 400 14px/1.4 var(--font-type);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 8px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px/1 var(--font-type);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out), translate 180ms var(--ease-out);
+}
+
+.retry:active {
+  translate: 0 2px;
+}
+
+.retry[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* Status stamps: state shown by colour, icon and word together */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 8px;
+  border: 3px double currentColor;
+  font: 900 16px/1.1 var(--font-display);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  mix-blend-mode: multiply;
+}
+
+.stamp--ok {
+  color: var(--act);
+}
+
+.stamp--bad {
+  color: var(--red);
+}
+
+.stamp--unk,
+.stamp--off {
+  color: var(--ink-2);
+}
+
+.stamp--off {
+  border-style: dashed;
+}
+
+.stamp--old {
+  color: var(--amber);
+}
+
+.stamp--chk {
+  color: var(--blue);
+}
+
+.stamp.is-pop {
+  animation: stamp-in 200ms var(--ease-out);
+}
+
+/* A check in flight: the arrows turn until a verdict arrives (the rules card stays still). */
+@keyframes icon-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .memo .stamp--chk .icon,
+  .plate--chk .icon,
+  .retry[aria-disabled='true'] .icon {
+    animation: icon-turn 1.1s linear infinite;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-4deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+/* Hanging plate under the awning: the state word, repeated for the page */
+.plate-hang {
+  position: absolute;
+  top: 98px;
+  left: calc(50% - 181px);
+  z-index: 3;
+  width: 210px;
+}
+
+.plate-hang::before,
+.plate-hang::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 22px;
+  background: var(--ink);
+}
+
+.plate-hang::before {
+  left: 24px;
+}
+
+.plate-hang::after {
+  right: 24px;
+}
+
+.plate {
+  margin-top: 18px;
+  padding: 5px 10px 7px;
+  border: 3px solid var(--deep);
+  border-radius: 12px;
+  background: var(--act);
+  color: var(--white);
+  text-align: center;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.plate__small {
+  display: block;
+  font: 700 12px/1.4 var(--font-display);
+  letter-spacing: 0.18em;
+}
+
+.plate__word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 900 16px/1.15 var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+.plate--bad {
+  background: var(--red);
+  border-color: oklch(0.35 0.12 27);
+}
+
+.plate--unk {
+  background: var(--unk);
+  border-color: oklch(0.35 0.02 165);
+}
+
+.plate--old {
+  background: var(--amber-soft);
+  border-color: oklch(0.5 0.11 72);
+  color: var(--ink);
+}
+
+.plate--chk {
+  background: var(--chk);
+  border-color: oklch(0.3 0.1 262);
+}
+
+.plate--off {
+  border-style: dashed;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Notices: paper taped inside each bay, tear-off tab at the foot */
+.notice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 0;
+  background: var(--paper);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.55);
+  transition: translate 200ms var(--ease-out), opacity 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.notice--1 {
+  rotate: -0.5deg;
+}
+
+.notice--2 {
+  rotate: 0.4deg;
+}
+
+.notice--3 {
+  rotate: -0.3deg;
+}
+
+.notice__tape {
+  position: absolute;
+  top: -6px;
+  z-index: 2;
+  width: 58px;
+  height: 20px;
+  background: var(--tape);
+  box-shadow: 0 1px 1px oklch(0.5 0.04 85 / 0.25);
+}
+
+.notice__tape--l {
+  left: -16px;
+  transform: rotate(-38deg);
+}
+
+.notice__tape--r {
+  right: -16px;
+  transform: rotate(38deg);
+}
+
+.notice__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.circ {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--blue);
+  border-radius: 50%;
+  font: 700 25px/1 var(--font-hand);
+  color: var(--blue);
+}
+
+.need {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 12px/1.2 var(--font-type);
+  color: var(--ink-2);
+}
+
+.need .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.notice__title {
+  margin: 6px 0 2px;
+  font: 900 39px/1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.notice__for {
+  margin: 0;
+  font: 700 12px/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.notice__list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: item;
+}
+
+.notice__list li {
+  display: flex;
+  gap: 10px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--rule);
+  counter-increment: item;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.notice__list li::before {
+  content: counter(item);
+  min-width: 12px;
+  font: 700 14px/1 var(--font-type);
+  color: var(--blue);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  margin: 14px -20px 0;
+  padding: 0 20px;
+  border-top: 2px dashed oklch(1 0 0 / 0.8);
+  background: var(--act);
+  color: var(--white);
+  font: 800 16px/1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease-out), translate 180ms var(--ease-out);
+}
+
+.tab::before,
+.tab::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--glass);
+}
+
+.tab::before {
+  left: -9px;
+}
+
+.tab::after {
+  right: -9px;
+}
+
+.tab__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tab__key {
+  color: inherit;
+}
+
+.tab--off {
+  height: auto;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  border: 2px dashed var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 14px/1.3 var(--font-type);
+}
+
+.tab--off::before,
+.tab--off::after {
+  display: none;
+}
+
+/* Felt notice board below the hero */
+.papan {
+  position: relative;
+  padding: 100px max(96px, calc((100% - 1328px) / 2)) 96px;
+  border-top: 12px solid var(--deep);
+  background: var(--wall);
+}
+
+.pend {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 104px;
+  pointer-events: none;
+}
+
+.pend path {
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 4;
+}
+
+.pend__cone {
+  fill: var(--deep);
+  stroke: none;
+}
+
+.frame {
+  overflow: hidden;
+  border: 14px solid var(--frame);
+  outline: 1px solid var(--frame-2);
+  border-radius: 8px;
+  background: var(--felt);
+}
+
+.frame__plate {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 78px;
+  padding: 20px 28px;
+  background: var(--act);
+  color: var(--white);
+}
+
+.frame__plate b {
+  font: 900 30px/1 var(--font-display);
+  letter-spacing: 0.16em;
+}
+
+.frame__plate span {
+  font: 700 14px/1 var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.felt {
+  padding: 36px 36px 52px;
+}
+
+.row {
+  position: relative;
+}
+
+.row + .row {
+  margin-top: 40px;
+}
+
+.strip {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--paper);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 5px 8px -5px oklch(0.1 0 0 / 0.6);
+  font: 800 14px/1.2 var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.card {
+  position: relative;
+  padding: 26px 22px 22px;
+  background: var(--paper);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.6);
+}
+
+.pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 2px solid oklch(0.52 0.01 250);
+  border-radius: 50%;
+  background: oklch(0.88 0.006 250);
+  box-shadow: 0 3px 3px -1px oklch(0.1 0 0 / 0.35);
+}
+
+/* Four notes in a row. The columns narrow with the board, and below 1200px there are two. */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  align-items: start;
+  gap: 26px;
+  margin-top: 26px;
+}
+
+.role:nth-child(odd) {
+  rotate: -0.6deg;
+}
+
+.role:nth-child(even) {
+  margin-top: 22px;
+  rotate: 0.5deg;
+}
+
+.role h3 {
+  margin: 0;
+  font: 900 25px/1.1 var(--font-display);
+}
+
+.role p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.role .go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font: 400 25px/1.1 var(--font-hand);
+  color: var(--blue);
+}
+
+.role .go .circ {
+  width: 34px;
+  height: 34px;
+  border-width: 2px;
+  font-size: 20px;
+}
+
+/* The numbers wrap as a group, so a narrow note never strands one circle on its own line. */
+.role .go .circs {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.role--sticky {
+  background: var(--yellow);
+}
+
+.r3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.rules {
+  padding: 30px 30px 32px;
+}
+
+.rules h3 {
+  margin: 0 0 6px;
+  font: 900 39px/1.1 var(--font-display);
+}
+
+.lead-hand {
+  margin: 0 0 18px;
+  font: 400 20px/1.2 var(--font-hand);
+  color: var(--blue);
+}
+
+.rgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  /* Without this the grid rows stretch to the taller neighbour and push the text away from its stamp. */
+  align-content: start;
+  gap: 4px 8px;
+}
+
+.rule__no {
+  padding-top: 4px;
+  font: 700 25px/1 var(--font-hand);
+  color: var(--blue);
+}
+
+.rule .stamp {
+  grid-column: 2;
+  justify-self: start;
+  margin-bottom: 8px;
+  transform: rotate(-2deg);
+}
+
+.rule p {
+  grid-column: 2;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.flyer {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.flyer__head {
+  margin: 0;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: var(--white);
+  font: 900 20px/1.2 var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.flyer__body {
+  flex: 1;
+  padding: 22px 22px 18px;
+}
+
+.flyer__body p {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.keyl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keyl li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font: 700 16px/1.2 var(--font-type);
+}
+
+.slits {
+  display: flex;
+  height: 200px;
+  overflow: hidden;
+  border-top: 2px dashed var(--ink);
+}
+
+.slits > div {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 14px 8px;
+  border-left: 2px dashed var(--ink);
+  background: var(--paper);
+}
+
+.slits > div:first-child {
+  border-left: 0;
+}
+
+.slits span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 800 12px/1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.slits b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  font: 700 14px/1 var(--font-type);
+}
+
+.r4 {
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+  margin-top: 44px;
+}
+
+.help {
+  width: 520px;
+  max-width: 100%;
+  padding: 26px 26px 28px;
+  background: var(--yellow);
+  rotate: -1.2deg;
+}
+
+.help p {
+  margin: 0;
+  font: 400 31px/1.25 var(--font-hand);
+  color: var(--blue);
+}
+
+.nameplate {
+  align-self: flex-end;
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  font: 700 12px/1.2 var(--font-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: oklch(0.9 0.02 165);
+}
+
+/* Pavement at the foot of the hero */
+.pave {
+  position: relative;
+  height: 120px;
+  background: var(--pave);
+}
+
+.pave::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: 0;
+  left: 0;
+  height: 10px;
+  background: var(--pave-edge);
+}
+
+.hint {
+  position: absolute;
+  top: 46px;
+  left: calc(50% - 220px);
+  margin: 0;
+  font: 400 25px/1.2 var(--font-hand);
+  color: var(--ink);
+}
+
+/* Footer floor with planters */
+.floor {
+  position: relative;
+  height: 172px;
+  padding: 56px max(96px, calc((100% - 1328px) / 2)) 0 max(176px, calc((100% - 1328px) / 2 + 80px));
+  border-top: 14px solid var(--shade-2);
+  background: var(--pave);
+  color: var(--ink-2);
+  font: 400 14px/1.5 var(--font-type);
+}
+
+.floor__note {
+  position: relative;
+  margin: 0;
+}
+
+.planter {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  width: 80px;
+  height: 140px;
+  /* The side leaves reach past the 80px box; clipped, they showed a flat edge. */
+  overflow: visible;
+  pointer-events: none;
+}
+
+.planter--l {
+  left: max(16px, calc((100% - 1328px) / 2 - 80px));
+}
+
+.planter--r {
+  right: max(16px, calc((100% - 1328px) / 2 - 80px));
+}
+
+.planter__pot {
+  fill: var(--deep);
+}
+
+.planter__leaf {
+  fill: var(--brand);
+}
+
+.floor__tiles path,
+.pave__tiles path {
+  fill: none;
+  stroke: var(--pave-line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.pave__tiles {
+  pointer-events: none;
+}
+
+/* Interaction (hover-capable devices only) */
+@media (hover: hover) {
+  a.tab:hover {
+    background: oklch(0.42 0.082 165);
+  }
+
+  .retry:hover:not([aria-disabled='true']) {
+    background: oklch(1 0 0 / 0.5);
+  }
+
+  /* The glass pane takes the pointer and never moves; only the paper inside it lifts. A paper
+     that lifted itself would slide out from under a pointer resting on its lower edge. */
+  .bay__glass:hover .notice,
+  .notice:focus-within {
+    translate: 0 -3px;
+    box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6);
+  }
+
+  .bays:has(.bay__glass:hover) .bay__glass:not(:hover) .notice,
+  .bays:has(.notice:focus-within) .notice:not(:focus-within) {
+    opacity: 0.78;
+  }
+}
+
+a.tab.is-pressed,
+a.tab:active {
+  translate: 0 2px;
+  background: oklch(0.4 0.08 165);
+}
+
+.tab--off.is-pressed {
+  translate: 0 2px;
+}
+
+/* Below the full facade: title left, shortcut switch right, sign centred beneath; the board becomes a strip */
+@media (max-width: 1199px) {
+  .titleblock h1 {
+    font-size: 40px;
+  }
+
+  .top {
+    height: auto;
+  }
+
+  .top__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 20px 24px;
+    height: auto;
+    padding: 56px 0 24px;
+  }
+
+  .titleblock,
+  .keys {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .sign {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-top: 40px;
+  }
+
+  .titleblock {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .keys {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .sign {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(700px, 100%);
+  }
+
+  .board {
+    grid-column: 1 / -1;
+    width: auto;
+    height: auto;
+  }
+
+  .memo {
+    margin: 14px 16px 16px;
+  }
+
+  .plate-hang {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 210px;
+    margin: -4px auto 0;
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+  }
+}
+
+/* Small desktop: three bays under the board strip */
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .bays {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+}
+
+/* Tablet: one bay per row, each held to a readable width */
+@media (max-width: 1023px) and (min-width: 720px) {
+  .bays {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding: 28px 24px 40px;
+  }
+
+  .board,
+  .bay {
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+  }
+}
+
+/* Narrow tablet with a mouse: the key chips drop under the switch so the headline keeps two lines. */
+@media (max-width: 899px) and (min-width: 720px) {
+  .keys {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 250px;
+    row-gap: 8px;
+  }
+}
+
+/* Once the card is narrower than two stamps side by side, the status rules go one to a row. */
+@media (max-width: 959px) {
+  .rgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phone and portrait tablet: everything stacks, nothing is absolutely placed */
+@media (max-width: 719px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .top {
+    height: auto;
+  }
+
+  .top__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+    padding: 24px 0 20px;
+  }
+
+  .titleblock,
+  .sign,
+  .keys {
+    position: static;
+    top: auto;
+    right: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .keys {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 4px;
+  }
+
+  .sign {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 96px;
+    margin-top: 0;
+    padding: 18px 24px;
+  }
+
+  .lamp {
+    display: none;
+  }
+
+  .sign__name {
+    flex: none;
+    font-size: 40px;
+  }
+
+  .sign__sub {
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .titleblock h1 {
+    font-size: 34px;
+  }
+
+  .front__inner {
+    width: 100%;
+  }
+
+  .plate-hang {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 210px;
+    margin: -4px auto 0;
+  }
+
+  .bays {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding: 28px 16px 40px;
+  }
+
+  .board {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    justify-self: center;
+  }
+
+  .bay {
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+  }
+
+  .pave {
+    height: auto;
+    padding: 16px 16px 24px;
+  }
+
+  .hint {
+    position: static;
+    font-size: 20px;
+  }
+
+  .papan {
+    padding: 56px 16px 48px;
+  }
+
+  .pend {
+    display: none;
+  }
+
+  .frame {
+    border-width: 8px;
+  }
+
+  .frame__plate {
+    padding: 16px 20px;
+  }
+
+  .frame__plate b {
+    font-size: 24px;
+  }
+
+  .felt {
+    padding: 24px 16px 32px;
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules {
+    padding: 24px 20px 26px;
+  }
+
+  .help p {
+    font-size: 25px;
+  }
+
+  .r4 {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nameplate {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
+  .floor {
+    padding: 40px 20px 0;
+  }
+
+  .planter {
+    display: none;
+  }
+}
+
+/* Narrow phones: one column of notes, evenly spaced. */
+@media (max-width: 519px) {
+  .roles {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+  }
+
+  .role:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* The sign stacks its name over the tagline before the tagline can touch the sign's inner line. */
+@media (max-width: 389px) {
+  .sign {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px 20px;
+  }
+
+  .sign__sub {
+    text-align: center;
+  }
+}
+
+/* A pointer that is not a mouse: no shortcut hints, no keyboard-only flyer */
+@media (pointer: coarse) {
+  .keys__chips,
+  .hint {
+    display: none;
+  }
+
+  .tab__key,
+  .retry kbd {
+    display: none;
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Windows contrast themes drop backgrounds and shadows: the switch and the sign keep an outline. */
+@media (forced-colors: active) {
+  .switch__track {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .switch__knob {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+
+  .switch[aria-checked='true'] .switch__track {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .switch[aria-checked='true'] .switch__knob {
+    background: HighlightText;
+  }
+
+  .sign {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice,
+  .tab,
+  .plate,
+  .retry,
+  .switch__track,
+  .switch__knob,
+  .keys__chips kbd,
+  .stamp.is-pop {
+    transition: none;
+    animation: none;
+  }
+
+  .bay__glass:hover .notice,
+  .notice:focus-within,
+  .tab.is-pressed,
+  .tab:active,
+  .retry:active {
+    translate: none;
+  }
+}

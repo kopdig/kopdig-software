@@ -1,49 +1,118 @@
 @import 'tailwindcss';
 
-@theme {
-  --font-sans: 'Geist', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
-
-  /* Cool slate scale */
-  --color-background: #f8fafc;
-  --color-card-bg: #ffffff;
-  --color-foreground: #0f172a;
-  --color-secondary: #475569;
-  --color-muted: #94a3b8;
-  --color-border: #e2e8f0;
-
-  /* Emerald accent */
-  --color-accent: #059669;
-  --color-accent-hover: #047857;
-  --color-accent-surface: #ecfdf5;
-  /* AA-safe emerald for text and filled badges (5.48:1 on white) */
-  --color-accent-strong: #047857;
-  /* Error state */
-  --color-error-bg: #fef2f2;
-  --color-error-border: #fecaca;
-  --color-error: #dc2626;
-  --color-error-dot: #ef4444;
+/* Self-hosted fonts: latin subsets, SIL OFL 1.1 (licences in src/assets/fonts/licenses). */
+@font-face {
+  font-family: 'Gabarito';
+  src: url('./assets/fonts/gabarito-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('./assets/fonts/courier-prime-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('./assets/fonts/courier-prime-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Kalam';
+  src: url('./assets/fonts/kalam-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Kalam';
+  src: url('./assets/fonts/kalam-latin-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@layer base {
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: var(--font-sans);
-    background: var(--color-background);
-    color: var(--color-foreground);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background: var(--color-accent-surface);
-    color: var(--color-foreground);
-  }
+/* Tokens. Colour is OKLCH. The one brand hue is emerald #059669 = oklch(0.596 0.127 163). Light only. */
+:root {
+  --sky: oklch(0.95 0.02 165);
+  --wall: oklch(0.945 0.006 230);
+  --pave: oklch(0.86 0.01 120);
+  --pave-edge: oklch(0.74 0.012 120);
+  --pave-line: oklch(0.8 0.01 120);
+  --deep: oklch(0.36 0.075 165);
+  --brand: oklch(0.596 0.127 163);
+  --act: oklch(0.47 0.098 165);
+  --glass: oklch(0.27 0.045 168);
+  --felt: oklch(0.37 0.06 165);
+  --door: oklch(0.3 0.06 168);
+  --kick: oklch(0.62 0.03 165);
+  --handle: oklch(0.9 0.03 165);
+  --riser: oklch(0.84 0.01 230);
+  --riser-line: oklch(0.76 0.01 230);
+  --frame: oklch(0.82 0.008 250);
+  --frame-2: oklch(0.6 0.012 250);
+  --shade: oklch(0.9 0.008 230);
+  --shade-2: oklch(0.86 0.01 230);
+  --paper: oklch(0.995 0.003 95);
+  --yellow: oklch(0.93 0.12 98);
+  --tape: oklch(0.88 0.06 85 / 0.78);
+  --ink: oklch(0.22 0.02 260);
+  --ink-2: oklch(0.44 0.02 260);
+  --rule: oklch(0.86 0.01 250);
+  --blue: oklch(0.42 0.16 262);
+  --red: oklch(0.5 0.19 27);
+  --amber: oklch(0.48 0.102 72);
+  --amber-soft: oklch(0.82 0.15 85);
+  --chk: oklch(0.45 0.16 262);
+  --unk: oklch(0.55 0.02 165);
+  --white: oklch(1 0 0);
+  --font-display: 'Gabarito', system-ui, sans-serif;
+  --font-type: 'Courier Prime', ui-monospace, monospace;
+  --font-hand: 'Kalam', cursive;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* shadcn semantic names, so any future shadcn component inherits this palette */
+  --background: var(--wall);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --primary: var(--act);
+  --primary-foreground: var(--white);
+  --muted: var(--shade);
+  --muted-foreground: var(--ink-2);
+  --border: var(--rule);
+  --ring: var(--ink);
 }
 
+html {
+  background: var(--wall);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  caret-color: var(--act);
+  scrollbar-color: var(--frame) var(--sky);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-type);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
