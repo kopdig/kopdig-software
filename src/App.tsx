@@ -1,3 +1,5 @@
+'use client'
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CONFIG } from './config'
 import { useHealthStatus } from './hooks/useHealthStatus'
@@ -5,6 +7,7 @@ import { useNow } from './hooks/useNow'
 import { useShopMotion } from './hooks/useShopMotion'
 import { CLIENTS, type ClientKey, type ClientSpec } from './lib/clients'
 import { deriveHealthView } from './lib/health-view'
+import { startSmoothScroll } from './lib/smooth-scroll'
 import { ShortcutSwitch, Titleblock } from './components/storefront/Header'
 import { Awning, Bay, Floor, Pavement, Sign, StatePlate } from './components/storefront/Facade'
 import { InfoBoard } from './components/storefront/InfoBoard'
@@ -31,13 +34,15 @@ function isEditable(target: EventTarget | null): boolean {
   )
 }
 
-export default function App() {
+export default function App({ year }: { year: number }) {
   const health = useHealthStatus()
   const { refetch, loading } = health
   const now = useNow(CLOCK_TICK_MS)
   const view = deriveHealthView(health, CONFIG.ENABLE_HEALTH_FETCH, now)
   const pageRef = useRef<HTMLElement>(null)
   useShopMotion(pageRef, view.key)
+  // Momentum wheel scrolling lasts as long as the page; the cleanup keeps StrictMode from starting two.
+  useEffect(() => startSmoothScroll(), [])
 
   const [shortcutsOn, setShortcutsOn] = useState(true)
   const [pressedKey, setPressedKey] = useState<ClientKey | null>(null)
@@ -142,7 +147,7 @@ export default function App() {
           <span key={announcement.id}>{announcement.text}</span>
         </p>
       </main>
-      <Floor />
+      <Floor year={year} />
     </>
   )
 }

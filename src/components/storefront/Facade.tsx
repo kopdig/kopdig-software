@@ -2,8 +2,6 @@ import type { ReactNode } from 'react'
 import { STATE_ICON, STATE_WORD, type HealthView } from '../../lib/health-view'
 import { Icon } from './icons'
 
-const YEAR = new Date().getFullYear()
-
 export function Sign() {
   return (
     <div className="sign">
@@ -105,7 +103,7 @@ function Planter({ className }: { className: string }) {
   )
 }
 
-export function Floor() {
+export function Floor({ year }: { year: number }) {
   return (
     <footer className="floor">
       <svg className="floor__tiles" viewBox="0 0 1440 158" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -113,7 +111,7 @@ export function Floor() {
       </svg>
       <Planter className="planter planter--l" />
       <Planter className="planter planter--r" />
-      <p className="floor__note">© {YEAR} KOPDIG. Koperasi Digital.</p>
+      <p className="floor__note">© {year} KOPDIG. Koperasi Digital.</p>
     </footer>
   )
 }

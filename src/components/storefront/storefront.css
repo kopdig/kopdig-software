@@ -1595,3 +1595,46 @@ a.tab:active {
     translate: none;
   }
 }
+
+/*
+ * The page is rendered on the server and arrives finished; the opening and the section reveals start from a
+ * hidden state that GSAP sets after hydration. Until then these elements are hidden here, so nothing flashes.
+ * useShopMotion sets data-shop-ready on <html> before it builds any tween (GSAP reads the finished state of a
+ * `from` tween from this stylesheet, so this rule must be off by then). If that never happens, the animation
+ * ends after 4 s and the page shows its finished state: `scripting: enabled` only says scripts are allowed,
+ * not that they ran. Without scripting, or with reduced motion, nothing here applies.
+ * The hold is a clip, not an opacity animation: opacity runs on the compositor, and that left the memo's text
+ * rasterized differently while the opening played.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-shop-ready])
+    :is(
+      .titleblock h1,
+      .titleblock .lead,
+      .keys,
+      .sign,
+      .awning,
+      .memo,
+      .notice,
+      .plate-hang,
+      .hint,
+      .papan .frame,
+      .papan .strip,
+      .papan .role,
+      .papan .flyer,
+      .papan .rules,
+      .papan .help,
+      .papan .nameplate,
+      .floor .planter,
+      .floor__note
+    ) {
+    animation: shop-hold 4s;
+  }
+}
+
+@keyframes shop-hold {
+  from,
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}

@@ -9,10 +9,11 @@ const NAVIGATION_KEYS = new Set(['Tab', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageD
 /**
  * Momentum wheel scrolling, driven by the shared GSAP clock. Touch and keyboard keep
  * native scrolling. The reduced-motion query is watched, so a change switches it off
- * (or on) without a reload.
+ * (or on) without a reload. Returns the function that stops it.
  */
-export function startSmoothScroll(): void {
-  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+export function startSmoothScroll(): () => void {
+  const mm = gsap.matchMedia()
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
     const lenis = new Lenis({ lerp: 0.1 })
     const tick = (time: number) => lenis.raf(time * 1000)
     const takeOver = (event: KeyboardEvent) => {
@@ -33,4 +34,5 @@ export function startSmoothScroll(): void {
       lenis.destroy()
     }
   })
+  return () => mm.revert()
 }
