@@ -1605,6 +1605,7 @@ a.tab:active {
  * not that they ran. Without scripting, or with reduced motion, nothing here applies.
  * The hold is a clip, not an opacity animation: opacity runs on the compositor, and that left the memo's text
  * rasterized differently while the opening played.
+ * The list mirrors what openShop and SECTIONS in src/lib/shop-motion.ts hide: change one, change the other.
  */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   html:not([data-shop-ready])
