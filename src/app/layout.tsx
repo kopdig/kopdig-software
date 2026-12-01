@@ -1,21 +1,18 @@
+import type { Metadata, Viewport } from 'next'
 import '../index.css'
+import './fonts'
+
+export const metadata: Metadata = {
+  title: 'KOPDIG: Portal Perangkat',
+  description: 'Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend.',
+  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
+}
+
+export const viewport: Viewport = { themeColor: '#e3f3eb', colorScheme: 'light' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id">
-      <head>
-        <meta charSet="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="color-scheme" content="light" />
-        <meta
-          name="description"
-          content="Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend."
-        />
-        <title>KOPDIG: Portal Perangkat</title>
-        <meta name="theme-color" content="#e3f3eb" />
-      </head>
       <body>
         <div id="root">{children}</div>
       </body>
