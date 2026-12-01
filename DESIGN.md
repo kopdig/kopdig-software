@@ -103,7 +103,7 @@ typography:
     letterSpacing: 0.03em
   sign-sub-small:
     fontFamily: Gabarito, system-ui, sans-serif
-    fontSize: 11px
+    fontSize: 12px
     fontWeight: 700
     lineHeight: 1.6
     letterSpacing: 0.14em
@@ -281,13 +281,15 @@ A light palette built on one brand hue. Neutrals are cool grey and warm paper. B
 - **Notice text** (Courier 400, 14px, line-height 1.35 to 1.45): Notice bullets, memo text, role text and rule text.
 - **Label** (Courier 700, 12px, line-height 1.2): Notice "need" line with its icon.
 - **Hand** (Kalam 400, 25px, line-height 1.2): Pavement hint, role "go" line, circled numbers.
-- **Help note** (Kalam 400, 31px, line-height 1.25): The help card.
+- **Help note** (Kalam 400, 31px, line-height 1.25): The help card. 25px below 720 px.
 - **Lead hand** (Kalam 400, 20px, line-height 1.2): The status-reading note.
 - **Key chip** (Courier 700, 14px): The keyboard key glyphs, in 28px boxes.
 
 Weights actually used: Gabarito 700, 800, 900. Courier Prime 400, 700. Kalam 400, 700.
 
-Literal sizes used in `storefront.css`: 11, 12, 14, 16, 20, 24, 25, 30, 31, 34, 39, 40, 49, 61 px. The 11, 24, 30, 34 and 40 values are the responsive or secondary sizes that the first list leaves out.
+Headings and the help note use `text-wrap: balance`, and running text uses `text-wrap: pretty`, so a title does not strand one word and a paragraph does not end on one. Both are ignored where unsupported.
+
+Literal sizes used in `storefront.css`: 12, 14, 16, 20, 24, 25, 30, 31, 34, 39, 40, 49, 61 px. The 24, 30, 34 and 40 values are the responsive or secondary sizes that the first list leaves out.
 
 Tracking values used: -0.015em, -0.01em, 0.02em, 0.03em, 0.04em, 0.05em, 0.07em, 0.08em, 0.14em, 0.16em, 0.18em, 0.2em, 0.22em, 0.26em. Uppercase is applied only to stamps, plates, flyer heading, strips, board title, notice "for" line, sign sub and key labels.
 
@@ -296,7 +298,7 @@ Tracking values used: -0.015em, -0.01em, 0.02em, 0.03em, 0.04em, 0.05em, 0.07em,
 
 ## Layout
 
-The layout is a single page of three bands: the hero (sky band with titleblock, sign, switch, awning, bays and pavement), the papan (felt notice board), and the footer floor with planters. The container is `min(1328px, 100% - 32px)` at the full tier, centred. Spacing values are literal; no spacing tokens exist.
+The layout is a single page of three bands: the hero (sky band with titleblock, sign, switch, awning, bays and pavement), the papan (felt notice board), and the footer floor with planters. The container is `min(1328px, 100% - 32px)` at the full tier, centred. The papan and the footer keep to the same column on wide screens: their side padding is `max(96px, (100% - 1328px) / 2)`, so from about 1520 px up the board is exactly as wide as the facade. Spacing values are literal; no spacing tokens exist.
 
 **Observed spacing values (px):** 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 31, 34, 36, 40, 44, 52, 56, 96, 100 (gaps, paddings and the bay offset).
 
@@ -304,13 +306,18 @@ Breakpoints (from `storefront.css`):
 
 | Query | Changes |
 |---|---|
-| base (1200 px and up) | Hero min-height 900px. Top band 238px high. Titleblock absolute at top 34px. Shortcut switch absolute at top 40px right. Sign absolute at top 142px, 700px wide, 96px high. Plate hangs absolute at top 98px. Bays: 252px board column plus three equal columns, 26px column gap, padding 16px 31px 0 19px. Papan padding 100px 96px 96px. Role cards 260px wide in a wrapping row. Rules block and flyer in a 1fr and 360px grid. Floor 172px high with padding 56px 96px 0 176px. |
-| max-width 1199 px | H1 40px. Top band auto height with a two-column grid (title, switch). Sign moves below the top band (relative, 40px top margin, full-width row, centred, width min(700px, 100%)). Board becomes full width and auto height. Memo margin 14px 16px 16px. Plate becomes relative 210px wide, centred. Rules grid collapses to one column. |
+| base (1200 px and up) | Hero min-height 900px. Top band 238px high. Titleblock absolute at top 34px. Shortcut switch absolute at top 40px right. Sign absolute at top 142px, 700px wide, 96px high. Plate hangs absolute at top 98px. Bays: 252px board column plus three equal columns, 26px column gap, padding 16px 31px 0 19px. Papan padding 100px max(96px, (100% - 1328px) / 2) 96px. Role notes in a four-column grid, each column up to 260px, so the row narrows with the board and never leaves one note alone. Rules block and flyer in a 1fr and 360px grid. Floor 172px high with padding 56px max(96px, (100% - 1328px) / 2) 0 max(176px, (100% - 1328px) / 2 + 80px). Planters stand beside the column, max(16px, (100% - 1328px) / 2 - 80px) from each screen edge. |
+| max-width 1199 px | H1 40px. Top band auto height with a two-column grid (title, switch). Sign moves below the top band (relative, 40px top margin, full-width row, centred, width min(700px, 100%)). Board becomes full width and auto height. Memo margin 14px 16px 16px. Plate becomes relative 210px wide, centred. Rules grid collapses to one column. Role notes in two columns, each up to 360px. |
 | 1024 to 1199 px | Bays are three equal columns with 26px row gap. |
-| 720 to 1023 px | Bays are one column with 28px row gap, padding 28px 24px 40px. Board and bays are full width up to 520px, centred. Role cards grow to flex 1 1 200px, max 300px. |
-| max-width 719 px | Hero min-height 0. Everything stacks. Sign is full width with min-height 96px and padding 18px 24px. Lamps hidden. Sign name 40px. Sign sub 11px, nowrap. H1 34px. Bays one column, padding 28px 16px 40px. Board max 440px. Bay max 560px. Pavement auto height. Hint static at 20px. Papan padding 56px 16px 48px. Pend cones hidden. Frame border 8px. Rules and role grids one column. Floor padding 40px 20px 0. Planters hidden. |
+| 720 to 1023 px | Bays are one column with 28px row gap, padding 28px 24px 40px. Board and bays are full width up to 520px, centred. |
+| 720 to 899 px | With a mouse, the shortcut switch wraps (max width 250px) so the key chips drop under it and the headline keeps two lines. |
+| max-width 959 px | The status rules go one to a row, because two stamps side by side no longer fit. |
+| max-width 719 px | Hero min-height 0. Everything stacks. Sign is full width with min-height 96px and padding 18px 24px, and its content wraps. Shortcut switch wraps and is left-aligned. Lamps hidden. Sign name 40px. Sign sub keeps 12px, tracked 0.14em, nowrap. H1 34px. Bays one column, padding 28px 16px 40px. Board max 440px. Bay max 560px. Pavement auto height. Hint static at 20px. Papan padding 56px 16px 48px. Pend cones hidden. Frame border 8px. Rules card padding 24px 20px 26px. Help note 25px. Rules grid one column; role notes stay in two columns. Floor padding 40px 20px 0. Planters hidden. |
+| max-width 519 px | Role notes in one column, up to 340px, centred, with no offset on the even notes so the gaps are equal. |
+| max-width 389 px | The sign stacks: name over tagline, centred, padding 22px 20px. The tagline would otherwise touch the sign's inner line. |
 | pointer: coarse | Key chips and the pavement hint hidden. Tab key glyphs and the retry key glyph hidden. Rules card one column. |
 | hover: hover | Hover lift and tab and retry hover fills apply only here. |
+| forced-colors: active | The switch track gets a 2px outline, the knob and the on state use ButtonText, Highlight and HighlightText, and the sign gets an outline, because contrast themes drop backgrounds and shadows. |
 | prefers-reduced-motion: reduce | See Motion. |
 
 The 1023 and 1024 boundary is a deliberate gap between the stacked and three-bay layouts. The 719 and 720 boundary separates phone from tablet.
@@ -381,16 +388,16 @@ A switch button (`role="switch"`, 44px tall, label "Pintasan keyboard", state wo
 A 120px paving band with 120px tile lines and a 10px pave-edge strip on top. The handwritten hint "Tekan 1, 2, atau 3 untuk membuka." sits 46px from the top, left of centre. It is shown only when shortcuts are on and at least one client has a URL.
 
 ### Floor with planters (`Floor`)
-A footer with a 14px shade-2 top border, pave fill, 172px height and a 14px ink-2 Courier note: "© {year} KOPDIG. Koperasi Digital." Two 80 by 140px planters flank it, each a deep pot with three brand-green circles. Planters are hidden below 720 px. The footer is the page's `footer` landmark.
+A footer with a 14px shade-2 top border, pave fill, 172px height and a 14px ink-2 Courier note: "© {year} KOPDIG. Koperasi Digital." Two 80 by 140px planters flank it, each a deep pot with three brand-green circles. The planters are not clipped, so the side leaves show whole, and they stand beside the 1328px column on wide screens. Planters are hidden below 720 px. The footer is the page's `footer` landmark.
 
 ### NoticeBoard strips (`NoticeBoard.tsx`, the papan)
 A felt notice board under a 12px deep top border, with pendant cones above it. It has a 14px frame in the frame colour around felt, with a frame plate in emerald act ("KOPDIG" and "Papan informasi"). Sections use strip headings: "Siapa membuka apa" and "Pintasan dan status".
 
 ### Role cards
-Four paper cards with a pin each: Kasir, Admin dan kasir senior, Pemilik dan pengelola, Anggota koperasi. Each has a title (Gabarito 900 25px), a line of text (Courier 14px) and a "go" line in Kalam 25px blue with circled numbers. The fourth card is sticky, yellow, and reads "pilih satu". Cards alternate rotation and offset.
+Four paper cards with a pin each: Kasir, Admin dan kasir senior, Pemilik dan pengelola, Anggota koperasi. Each has a title (Gabarito 900 25px), a line of text (Courier 14px) and a "go" line in Kalam 25px blue with circled numbers. The fourth card is sticky, yellow, and reads "pilih satu". Cards alternate rotation and offset. They sit in a grid: four columns from 1200 px, two below that, one under 520 px. The numbers on the second card wrap as a group, so one circle is never left alone on a line.
 
 ### Rules card
-A paper card titled "Membaca status" with a Kalam note that changes with the auto-fetch flag. It lists the six states in a two-column grid, each numbered in blue Kalam with its stamp and one line of guidance. Those six stamps are a legend, not live state.
+A paper card titled "Membaca status" with a Kalam note that changes with the auto-fetch flag. It lists the six states in a two-column grid (one column below 960 px), each numbered in blue Kalam with its stamp and one line of guidance. The text of a rule sits directly under its stamp whatever the height of its neighbour. Those six stamps are a legend, not live state.
 
 ### Flyer
 A paper card with an ink heading band ("Pintasan keyboard", white on ink), a key list (keys 1, 2, 3, R with their actions, Courier 700 16px, rule dividers) and a short note. Below it, four vertical slits show the same keys, with dashed ink dividers.
@@ -441,6 +448,8 @@ Eleven Phosphor icons (`@phosphor-icons/react`), one family and one weight: `bol
 | ph | DeviceMobile | Pasang tab |
 
 No glyph icons (emoji or font icons) are used.
+
+The favicon and the iOS home-screen icon are one mark: the striped awning over a white K on deep emerald. `public/favicon.svg` has rounded corners; `public/apple-touch-icon.png` (180 px) is square and full bleed, because iOS rounds it itself.
 
 ## Do's and Don'ts
 
@@ -512,6 +521,9 @@ Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover
 - **Reduced motion:** see Motion.
 - **Contrast:** see the table in Colors. Non-text parts (switch track, focus ring) meet 3:1.
 - **Status by more than colour:** every state has an icon and a word.
+- **Forced colors:** the switch and the sign keep an outline in Windows contrast themes, and the on and off states differ by fill and knob position (checked in a light and a dark contrast theme).
+- **Text spacing:** with line height 1.5, letter spacing 0.12em, word spacing 0.16em and paragraph spacing 2em applied (WCAG 1.4.12), no visible text is clipped and nothing scrolls sideways at 390 and 1280 px.
+- **Touch:** links and buttons have no tap highlight and use `touch-action: manipulation`, so a quick double tap on "Periksa ulang" does not zoom the page. Pinch zoom stays on.
 
 ## Copy
 
@@ -525,13 +537,12 @@ Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover
 
 ## Known Gaps
 
-1. At 1024 px, the role cards leave an empty right-hand column beside the staggered cards. Cosmetic.
-2. With no client URLs, the pavement shows no key hint, and the notices show the dashed inert box ("Belum tersedia." and "Hubungi admin cabang."). This is the state as shipped.
-3. On touch-primary devices the key chips and the key hint are hidden, but the shortcut switch and the keyboard flyer remain. This is intended for WCAG 2.1.4, and the flyer is still visible on touch screens.
-4. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
-5. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
-6. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
-7. Automation: the opening runs for about 1 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Sections below the hero stay hidden until they scroll into view, so a full-page screenshot taken without scrolling shows the board empty. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce`, or wait for the opening and scroll through the page first.
+1. With no client URLs, the pavement shows no key hint, and the notices show the dashed inert box ("Belum tersedia." and "Hubungi admin cabang."). This is the state as shipped.
+2. On touch-primary devices the key chips and the key hint are hidden, but the shortcut switch and the keyboard flyer remain. This is intended for WCAG 2.1.4, and the flyer is still visible on touch screens.
+3. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
+4. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
+5. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
+6. Automation: the opening runs for about 1 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Sections below the hero stay hidden until they scroll into view, so a full-page screenshot taken without scrolling shows the board empty. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce`, or wait for the opening and scroll through the page first.
 
 ## Not Canonized
 

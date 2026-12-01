@@ -96,6 +96,8 @@
 html {
   background: var(--wall);
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   caret-color: var(--act);
   scrollbar-color: var(--frame) var(--sky);
 }

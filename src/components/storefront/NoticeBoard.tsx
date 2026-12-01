@@ -18,9 +18,10 @@ const ROLES: readonly { title: string; text: string; go: ReactNode; sticky?: boo
     text: 'Mengawasi operasional cabang dan perlu akses cepat ke semua aplikasi.',
     go: (
       <>
-        nomor <span className="circ">1</span>{' '}
-        <span className="circ">2</span>{' '}
-        <span className="circ">3</span>
+        nomor{' '}
+        <span className="circs">
+          <span className="circ">1</span> <span className="circ">2</span> <span className="circ">3</span>
+        </span>
       </>
     ),
   },

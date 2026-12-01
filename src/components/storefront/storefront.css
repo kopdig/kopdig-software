@@ -29,6 +29,29 @@ kbd {
   font: 700 14px/1 var(--font-type);
 }
 
+/* Touch: no grey flash over the paper, and no double-tap zoom on the controls. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Headings break evenly and running text avoids a lone last word (ignored where unsupported). */
+h1,
+h2,
+h3,
+.help p {
+  text-wrap: balance;
+}
+
+.lead,
+.role p,
+.rule p,
+.memo__text,
+.flyer__body p {
+  text-wrap: pretty;
+}
+
 /* Phosphor glyphs are filled paths that follow currentColor. */
 .icon {
   flex: none;
@@ -113,11 +136,13 @@ kbd {
   color: var(--ink);
   font: 700 14px/1 var(--font-display);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .switch__track {
   position: relative;
+  flex: none;
   width: 44px;
   height: 26px;
   border-radius: 13px;
@@ -755,7 +780,7 @@ kbd {
 /* Felt notice board below the hero */
 .papan {
   position: relative;
-  padding: 100px 96px 96px;
+  padding: 100px max(96px, calc((100% - 1328px) / 2)) 96px;
   border-top: 12px solid var(--deep);
   background: var(--wall);
 }
@@ -853,16 +878,13 @@ kbd {
   box-shadow: 0 3px 3px -1px oklch(0.1 0 0 / 0.35);
 }
 
+/* Four notes in a row. The columns narrow with the board, and below 1200px there are two. */
 .roles {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 260px));
+  align-items: start;
   gap: 26px;
   margin-top: 26px;
-}
-
-.role {
-  width: 260px;
 }
 
 .role:nth-child(odd) {
@@ -902,6 +924,12 @@ kbd {
   font-size: 20px;
 }
 
+/* The numbers wrap as a group, so a narrow note never strands one circle on its own line. */
+.role .go .circs {
+  display: inline-flex;
+  gap: 10px;
+}
+
 .role--sticky {
   background: var(--yellow);
 }
@@ -939,6 +967,8 @@ kbd {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: start;
+  /* Without this the grid rows stretch to the taller neighbour and push the text away from its stamp. */
+  align-content: start;
   gap: 4px 8px;
 }
 
@@ -1070,6 +1100,7 @@ kbd {
 .nameplate {
   align-self: flex-end;
   margin: 0 0 0 auto;
+  white-space: nowrap;
   font: 700 12px/1.2 var(--font-display);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1106,7 +1137,7 @@ kbd {
 .floor {
   position: relative;
   height: 172px;
-  padding: 56px 96px 0 176px;
+  padding: 56px max(96px, calc((100% - 1328px) / 2)) 0 max(176px, calc((100% - 1328px) / 2 + 80px));
   border-top: 14px solid var(--shade-2);
   background: var(--pave);
   color: var(--ink-2);
@@ -1123,15 +1154,17 @@ kbd {
   bottom: calc(100% - 4px);
   width: 80px;
   height: 140px;
+  /* The side leaves reach past the 80px box; clipped, they showed a flat edge. */
+  overflow: visible;
   pointer-events: none;
 }
 
 .planter--l {
-  left: 0;
+  left: max(16px, calc((100% - 1328px) / 2 - 80px));
 }
 
 .planter--r {
-  right: 0;
+  right: max(16px, calc((100% - 1328px) / 2 - 80px));
 }
 
 .planter__pot {
@@ -1263,6 +1296,10 @@ a.tab:active {
   .r3 {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .roles {
+    grid-template-columns: repeat(2, minmax(0, 360px));
+  }
 }
 
 /* Small desktop: three bays under the board strip */
@@ -1287,11 +1324,22 @@ a.tab:active {
     max-width: 520px;
     justify-self: center;
   }
+}
 
-  .role {
-    flex: 1 1 200px;
-    width: auto;
-    max-width: 300px;
+/* Narrow tablet with a mouse: the key chips drop under the switch so the headline keeps two lines. */
+@media (max-width: 899px) and (min-width: 720px) {
+  .keys {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 250px;
+    row-gap: 8px;
+  }
+}
+
+/* Once the card is narrower than two stamps side by side, the status rules go one to a row. */
+@media (max-width: 959px) {
+  .rgrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1324,10 +1372,14 @@ a.tab:active {
   }
 
   .keys {
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    row-gap: 4px;
   }
 
   .sign {
+    flex-wrap: wrap;
+    row-gap: 6px;
     width: 100%;
     max-width: none;
     height: auto;
@@ -1346,7 +1398,6 @@ a.tab:active {
   }
 
   .sign__sub {
-    font-size: 11px;
     letter-spacing: 0.14em;
     white-space: nowrap;
   }
@@ -1420,9 +1471,16 @@ a.tab:active {
     padding: 24px 16px 32px;
   }
 
-  .r3,
-  .rgrid {
+  .r3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules {
+    padding: 24px 20px 26px;
+  }
+
+  .help p {
+    font-size: 25px;
   }
 
   .r4 {
@@ -1444,6 +1502,33 @@ a.tab:active {
   }
 }
 
+/* Narrow phones: one column of notes, evenly spaced. */
+@media (max-width: 519px) {
+  .roles {
+    grid-template-columns: minmax(0, 340px);
+    justify-content: center;
+  }
+
+  .role:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* The sign stacks its name over the tagline before the tagline can touch the sign's inner line. */
+@media (max-width: 389px) {
+  .sign {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px 20px;
+  }
+
+  .sign__sub {
+    text-align: center;
+  }
+}
+
 /* A pointer that is not a mouse: no shortcut hints, no keyboard-only flyer */
 @media (pointer: coarse) {
   .keys__chips,
@@ -1458,6 +1543,34 @@ a.tab:active {
 
   .r3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Windows contrast themes drop backgrounds and shadows: the switch and the sign keep an outline. */
+@media (forced-colors: active) {
+  .switch__track {
+    outline: 2px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .switch__knob {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+
+  .switch[aria-checked='true'] .switch__track {
+    forced-color-adjust: none;
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .switch[aria-checked='true'] .switch__knob {
+    background: HighlightText;
+  }
+
+  .sign {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
   }
 }
 
