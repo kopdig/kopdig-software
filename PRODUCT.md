@@ -29,7 +29,7 @@ Single entry point to all KOPDIG clients: one URL where members can find and lau
 
 Used in branch offices, at home, or on the go via desktop or mobile browsers. Web and mobile clients require internet connectivity to launch; the desktop client is offline-first after its initial download. The repo does not say how Desktop behaves when only the backend is down while the internet is up, so the UI must not promise that a cashier can keep selling.
 
-The health widget calls `/api/health` on the same origin once when the page loads (only if automatic fetching is enabled) and again on manual retry (button or `R`). There is no polling interval, so a status stays on screen until someone retries. A probe times out after 5 seconds. A 404 or 401 answer is treated as inconclusive, not as an outage.
+The health check calls `/api/health` on the same origin once when the page loads (only if automatic fetching is enabled) and again on manual retry (button or `R`). There is no polling interval. A probe times out after 5 seconds. A 404 or 401 answer is treated as inconclusive, not as an outage. A result older than five minutes is shown as stale ("Sudah lama"). The page re-renders that age every minute from the local clock and never contacts the backend to do so.
 
 `src/config.ts` is the single edit point for the three client URLs and the health flag. At the time of the redesign all three URLs are empty and automatic health fetching is off, so the page as shipped shows no launchable client. Every state has to read well to a kasir, not only to a developer.
 
@@ -39,9 +39,9 @@ Interaction supports mouse, touch, and keyboard, in Indonesian, with `id-ID` tim
 
 - Presents three clients, each paired with the role it serves: Web (management dashboard, online POS kasir, reports) for Manajemen & kasir, Desktop (offline-first cashier terminal) for Terminal kasir, Mobile (transaction and stock monitoring) for Pemilik & admin.
 - A configured client is a native link that opens in a new tab. Action labels: Web "Buka", Desktop "Unduh Penginstal", Mobile "Pasang". A client with an empty URL is not interactive and is never exposed as a link or tab stop.
-- Health widget states: loading, automatic fetch disabled (until a manual probe), ok, error, unknown. After a probe it shows the time of the check, a manual retry control, and state-specific guidance.
-- Keyboard: Tab reaches configured client links and the health retry control; Enter activates a focused link. Bare keys `1`/`2`/`3` launch clients and `R` retries the health probe. A header toggle turns the shortcuts off. Shortcuts ignore modified keys, repeated keydowns, and input or editable targets.
-- Screen readers: a polite live region announces keyboard launches; health status is a polite live region.
+- Health states: checking ("Memeriksa"), never checked ("Belum diperiksa"), stale ("Sudah lama"), ok ("Merespons"), error ("Tidak merespons"), inconclusive ("Belum pasti"). Each state has its word, icon and guidance. After a probe the memo shows the check time and a manual retry control.
+- Keyboard: Tab reaches configured client links and the health retry control; Enter activates a focused link. Bare keys `1`/`2`/`3` launch clients and `R` retries the health probe. A shortcut switch in the hero turns the shortcuts off. Shortcuts ignore modified keys, repeated keydowns, and input or editable targets.
+- Screen readers: a polite live region announces launches. The state word of the status memo is a polite live region; the minutes are not, so they do not re-announce.
 - Layout must work from 360 to 1920 px wide without horizontal scroll.
 - Language: Indonesian (`lang="id"`), `id-ID` times. No em dashes or en dashes in visible text; use periods, commas, or colons.
 - Light only. No dark theme in MVP scope.
@@ -71,7 +71,7 @@ Interaction supports mouse, touch, and keyboard, in Indonesian, with `id-ID` tim
 ## Accessibility & Inclusion
 
 - Target WCAG 2.2 AA: 4.5:1 for text, 3:1 for large text and interface parts.
-- Keyboard operable end to end, with a visible focus ring. Tap targets are at least 44 px.
+- Keyboard operable end to end, with a visible focus ring. Tap targets are at least 44 px. On touch-primary devices the key chips and the key hint are hidden; the shortcut switch stays so shortcuts can be turned off (WCAG 2.1.4).
 - Status is conveyed by icon and text, never by color alone. Status changes are announced with `aria-live="polite"`.
 - Landmarks and ordered headings. Unconfigured clients are not exposed as links.
 - Language: Indonesian (`lang="id"`), times in the `id-ID` locale.

@@ -9,12 +9,13 @@ const NEED = {
 interface NoticeProps {
   client: ClientSpec
   pressed: boolean
+  shortcutsOn: boolean
   onActivate: (client: ClientSpec) => void
 }
 
-export function Notice({ client, pressed, onActivate }: NoticeProps) {
+export function Notice({ client, pressed, shortcutsOn, onActivate }: NoticeProps) {
   const need = NEED[client.connectivity]
-  const hasUrl = client.url.length > 0
+  const hasUrl = client.url.trim().length > 0
   return (
     <article className={`notice notice--${client.key}`}>
       <span className="notice__tape notice__tape--l" aria-hidden="true" />
@@ -30,7 +31,7 @@ export function Notice({ client, pressed, onActivate }: NoticeProps) {
       </div>
       <h2 className="notice__title">{client.title}</h2>
       <p className="notice__for">{client.forRole}</p>
-      <ol className="notice__list">
+      <ol className="notice__list" role="list">
         {client.bullets.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -42,7 +43,7 @@ export function Notice({ client, pressed, onActivate }: NoticeProps) {
           target="_blank"
           rel="noopener noreferrer"
           data-client={client.key}
-          aria-keyshortcuts={client.key}
+          aria-keyshortcuts={shortcutsOn ? client.key : undefined}
           onClick={() => onActivate(client)}
         >
           <span className="tab__label">
@@ -55,8 +56,8 @@ export function Notice({ client, pressed, onActivate }: NoticeProps) {
           </kbd>
         </a>
       ) : (
-        <p className="tab tab--off">
-          <span>Belum tersedia</span>
+        <p className={pressed ? 'tab tab--off is-pressed' : 'tab tab--off'}>
+          <span>Belum tersedia.</span>
           <span>Hubungi admin cabang.</span>
         </p>
       )}

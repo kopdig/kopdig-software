@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CONFIG } from '../../config'
 import type { HealthKey } from '../../lib/health-view'
 import { StatusStamp } from './Stamp'
 
@@ -17,8 +18,8 @@ const ROLES: readonly { title: string; text: string; go: ReactNode; sticky?: boo
     text: 'Mengawasi operasional cabang dan perlu akses cepat ke semua aplikasi.',
     go: (
       <>
-        nomor <span className="circ">1</span>
-        <span className="circ">2</span>
+        nomor <span className="circ">1</span>{' '}
+        <span className="circ">2</span>{' '}
         <span className="circ">3</span>
       </>
     ),
@@ -52,7 +53,7 @@ const RULES: readonly { state: HealthKey; text: string }[] = [
 export function NoticeBoard() {
   return (
     <section className="papan" aria-label="Papan informasi">
-      <svg className="pend" viewBox="0 0 1440 104" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+      <svg className="pend" viewBox="0 0 1440 104" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
         <path d="M330 0V54M1110 0V54" />
         <path className="pend__cone" d="M310 54h40l-8 24h-24zM1090 54h40l-8 24h-24z" />
       </svg>
@@ -86,7 +87,11 @@ export function NoticeBoard() {
               <article className="card rules">
                 <i className="pin" aria-hidden="true" />
                 <h3>Membaca status</h3>
-                <p className="lead-hand">Status dicek sekali saat halaman dibuka.</p>
+                <p className="lead-hand">
+                  {CONFIG.ENABLE_HEALTH_FETCH
+                    ? 'Status dicek sekali saat halaman dibuka.'
+                    : 'Status hanya dicek saat Anda menekan Periksa ulang.'}
+                </p>
                 <div className="rgrid">
                   {RULES.map((rule, index) => (
                     <div className="rule" key={rule.state}>
@@ -104,7 +109,7 @@ export function NoticeBoard() {
                 <i className="pin" aria-hidden="true" />
                 <h3 className="flyer__head">Pintasan keyboard</h3>
                 <div className="flyer__body">
-                  <ul className="keyl">
+                  <ul className="keyl" role="list">
                     <li>
                       <kbd>1</kbd>Buka Web
                     </li>

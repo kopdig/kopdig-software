@@ -13,6 +13,13 @@ import './components/storefront/storefront.css'
 
 const FLASH_MS = 380
 const CLOCK_TICK_MS = 60_000
+// The key hint only makes sense when at least one client can actually open.
+const ANY_CONFIGURED = CLIENTS.some((client) => client.url.trim().length > 0)
+
+interface Announcement {
+  id: number
+  text: string
+}
 
 function isEditable(target: EventTarget | null): boolean {
   return (
@@ -31,27 +38,37 @@ export default function App() {
 
   const [shortcutsOn, setShortcutsOn] = useState(true)
   const [pressedKey, setPressedKey] = useState<ClientKey | null>(null)
-  const [announcement, setAnnouncement] = useState('')
+  // A new id remounts the text node, so a repeated message is announced again.
+  const [announcement, setAnnouncement] = useState<Announcement>({ id: 0, text: '' })
   const flashTimer = useRef<number | undefined>(undefined)
 
-  const flash = useCallback((client: ClientSpec) => {
+  const press = useCallback((client: ClientSpec, text: string) => {
     window.clearTimeout(flashTimer.current)
     setPressedKey(client.key)
-    setAnnouncement(`Membuka ${client.title} di tab baru.`)
+    setAnnouncement((prev) => ({ id: prev.id + 1, text }))
     flashTimer.current = window.setTimeout(() => setPressedKey(null), FLASH_MS)
   }, [])
 
   useEffect(() => () => window.clearTimeout(flashTimer.current), [])
 
+  // Mouse or keyboard activation of a configured link.
+  const activate = useCallback(
+    (client: ClientSpec) => press(client, `Membuka ${client.title} di tab baru.`),
+    [press],
+  )
+
   // Keyboard launch clicks the same anchor as a mouse, so both paths share one announcement.
-  const launch = useCallback((client: ClientSpec) => {
-    const anchor = document.querySelector<HTMLAnchorElement>(`a[data-client="${client.key}"]`)
-    if (anchor) {
-      anchor.click()
-      return
-    }
-    setAnnouncement(`${client.title} belum tersedia. Hubungi admin cabang.`)
-  }, [])
+  const launch = useCallback(
+    (client: ClientSpec) => {
+      const anchor = document.querySelector<HTMLAnchorElement>(`a[data-client="${client.key}"]`)
+      if (anchor) {
+        anchor.click()
+        return
+      }
+      press(client, `${client.title} belum tersedia. Hubungi admin cabang.`)
+    },
+    [press],
+  )
 
   useEffect(() => {
     if (!shortcutsOn) return
@@ -101,20 +118,25 @@ export default function App() {
               <Awning />
               <StatePlate view={view} />
               <div className="bays">
-                <InfoBoard view={view} onRetry={refetch} />
+                <InfoBoard view={view} shortcutsOn={shortcutsOn} onRetry={refetch} />
                 {CLIENTS.map((client) => (
                   <Bay key={client.key} variant={client.key === '1' ? 'door' : 'window'}>
-                    <Notice client={client} pressed={pressedKey === client.key} onActivate={flash} />
+                    <Notice
+                      client={client}
+                      pressed={pressedKey === client.key}
+                      shortcutsOn={shortcutsOn}
+                      onActivate={activate}
+                    />
                   </Bay>
                 ))}
               </div>
             </div>
           </div>
-          <Pavement showHint={shortcutsOn} />
+          <Pavement showHint={shortcutsOn && ANY_CONFIGURED} />
         </section>
         <NoticeBoard />
         <p className="sr-only" aria-live="polite" aria-atomic="true">
-          {announcement}
+          <span key={announcement.id}>{announcement.text}</span>
         </p>
       </main>
       <Floor />

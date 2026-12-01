@@ -1,147 +1,519 @@
+---
+name: KOPDIG Device Hub
+description: A street-front shop with three counters, one per KOPDIG device, with paper notices and a status note by the door.
+colors:
+  sky: oklch(0.95 0.02 165)
+  wall: oklch(0.945 0.006 230)
+  pave: oklch(0.86 0.01 120)
+  pave-edge: oklch(0.74 0.012 120)
+  pave-line: oklch(0.8 0.01 120)
+  deep: oklch(0.36 0.075 165)
+  brand: oklch(0.596 0.127 163)
+  act: oklch(0.47 0.098 165)
+  glass: oklch(0.27 0.045 168)
+  felt: oklch(0.37 0.06 165)
+  door: oklch(0.3 0.06 168)
+  kick: oklch(0.62 0.03 165)
+  handle: oklch(0.9 0.03 165)
+  riser: oklch(0.84 0.01 230)
+  riser-line: oklch(0.76 0.01 230)
+  frame: oklch(0.82 0.008 250)
+  frame-2: oklch(0.6 0.012 250)
+  shade: oklch(0.9 0.008 230)
+  shade-2: oklch(0.86 0.01 230)
+  paper: oklch(0.995 0.003 95)
+  yellow: oklch(0.93 0.12 98)
+  tape: oklch(0.88 0.06 85 / 0.78)
+  ink: oklch(0.22 0.02 260)
+  ink-2: oklch(0.44 0.02 260)
+  rule: oklch(0.86 0.01 250)
+  blue: oklch(0.42 0.16 262)
+  red: oklch(0.5 0.19 27)
+  amber: oklch(0.48 0.102 72)
+  amber-soft: oklch(0.82 0.15 85)
+  chk: oklch(0.45 0.16 262)
+  unk: oklch(0.55 0.02 165)
+  white: oklch(1 0 0)
+  act-hover: oklch(0.42 0.082 165)
+  act-press: oklch(0.4 0.08 165)
+  sign-ring: oklch(0.8 0.06 165)
+  plate-bad-edge: oklch(0.35 0.12 27)
+  plate-unk-edge: oklch(0.35 0.02 165)
+  plate-old-edge: oklch(0.5 0.11 72)
+  plate-chk-edge: oklch(0.3 0.1 262)
+  pin: oklch(0.88 0.006 250)
+  pin-edge: oklch(0.52 0.01 250)
+  nameplate: oklch(0.9 0.02 165)
+typography:
+  display:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 49px
+    fontWeight: 900
+    lineHeight: 1.06
+    letterSpacing: -0.015em
+  headline:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 39px
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: -0.01em
+  title:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 25px
+    fontWeight: 900
+    lineHeight: 1.1
+  label:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 14px
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: 0.22em
+  body:
+    fontFamily: Courier Prime, ui-monospace, monospace
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+  typed-small:
+    fontFamily: Courier Prime, ui-monospace, monospace
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.4
+  handwritten:
+    fontFamily: Kalam, cursive
+    fontSize: 25px
+    fontWeight: 400
+    lineHeight: 1.2
+  display-tablet:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 40px
+    fontWeight: 900
+    lineHeight: 1.06
+    letterSpacing: -0.015em
+  display-mobile:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 34px
+    fontWeight: 900
+    lineHeight: 1.06
+    letterSpacing: -0.015em
+  sign-name-mobile:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 40px
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: 0.03em
+  sign-sub-small:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 1.6
+    letterSpacing: 0.14em
+  sign-sub:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 12px
+    fontWeight: 700
+    lineHeight: 1.6
+    letterSpacing: 0.18em
+  flyer-heading:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 20px
+    fontWeight: 900
+    lineHeight: 1.2
+    letterSpacing: 0.2em
+  lead-hand:
+    fontFamily: Kalam, cursive
+    fontSize: 20px
+    fontWeight: 400
+    lineHeight: 1.2
+    letterSpacing: 0em
+  frame-plate-mobile:
+    fontFamily: Gabarito, system-ui, sans-serif
+    fontSize: 24px
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: 0.16em
+rounded:
+  none: 0px
+  key: 5px
+  board: 6px
+  bay: 8px
+  plate: 12px
+  switch: 13px
+  glass: 3px
+  circle: 50%
+  sill: 2px
+  key-flyer: 4px
+components:
+  tab-link:
+    backgroundColor: '{colors.act}'
+    textColor: '{colors.white}'
+    rounded: '{rounded.none}'
+    height: 48px
+  tab-link-hover:
+    backgroundColor: oklch(0.42 0.082 165)
+    textColor: '{colors.white}'
+  retry-button:
+    backgroundColor: transparent
+    textColor: '{colors.ink}'
+    rounded: '{rounded.none}'
+    height: 44px
+  retry-button-hover:
+    backgroundColor: oklch(1 0 0 / 0.5)
+    textColor: '{colors.ink}'
+  status-plate:
+    backgroundColor: '{colors.act}'
+    textColor: '{colors.white}'
+    rounded: '{rounded.plate}'
+---
+
 # Design System: KOPDIG Device Hub
 
 ## Overview
 
-### Creative North Star: "The Cooperative Terminal: Entrance"
+**Creative North Star: "The Street-Front Counter"**
 
-A trust-first launch gateway for cooperative members. One page, three doors: Web, Desktop, Mobile. The interface recedes so the action (launching the right client) speaks clearly. Think a well-organized branch office terminal: clean surfaces, generous spacing, information dense but legible. Every element earns its place.
+The hub is a shop front on a street. A pale emerald sky band sits over a cool grey wall. A deep emerald sign board names the place, a scalloped awning runs under it, and three bays hang one paper notice each: Web on the door, Desktop and Mobile in the windows. The status is a note pinned to a felt board beside the door, with a hanging plate under the awning that repeats the state word. Pavement tiles and two planters close the page at the foot.
 
-**Atmosphere:** calm confidence with ambient depth. Emerald green signals action and availability. Cool slate tones provide structure. White cards sit on a light field over a wireframe mesh, animated grid, glow orbs, and noise texture. The interface stays flat at rest; active cards lift with emerald-tinted shadows.
+The shop is built from DOM and CSS, never from a picture of a shop. With all copy removed, the awning, the sign board and the taped notices still read as a shop. Paper notices are the only launch targets. Their tear-off tabs are the actions. The memo and the hanging plate are the only status displays on the first screen.
+
+The character is printed and handwritten, not decorative. Typed text (Courier Prime) carries the notice body. A display grotesque (Gabarito) carries the sign and the titles. Handwriting (Kalam) carries asides such as the shortcut hint and the help note. Rotation of a few tenths of a degree on paper and cards is the only irregularity. The hub is light only.
 
 **Key Characteristics:**
+- One brand hue, emerald, used for the sign, awning, tabs, plates and planters.
+- Paper, tape, pins and felt as the materials. No gradients on surfaces.
+- Three launch targets, one per device role, each a paper notice.
+- State is shown by colour, icon and word together, never colour alone.
+- Motion is small (180 ms and 200 ms) and only on hover-capable pointers for lift and dim.
 
-- Light ground, dark text: maximum legibility for prolonged use across roles
-- Emerald accent for actions and ready states; conventional red only for health errors
-- Tonal layering from a restrained slate palette: whites, slate grays, one accent hue
-- Ambient Three.js wireframe mesh, animated grid, glow orbs, noise texture
-- Keyboard-navigable: Tab/Enter, plus shortcuts 1/2/3 for clients and R for health retry
-- Single-column on mobile, three-column grid from 768px
-- Non-interactive role chips above the three client cards
-
-## Dials
-
-| Dial             | Value | Rationale |
-| ---------------- | ----- | --------- |
-| DESIGN_VARIANCE  | 4     | Symmetric three-client grid; familiar hierarchy with ambient visual character. |
-| MOTION_INTENSITY | 3     | GSAP headline reveal, Lenis scrolling, card entrance/lift, background animation; reduced-motion support throughout. |
-| VISUAL_DENSITY   | 5     | Header, hero, role chips, cards, health band, footer. |
+**Confirmed rejections:** the centred headline over identical launch cards; a hero picture of a shop; system display faces for titles.
 
 ## Colors
 
-**The One-Green Rule.** Emerald (`#059669`) is the only accent for actions, focus, branding, and ready state. Conventional red is reserved for health errors.
+A light palette built on one brand hue. Neutrals are cool grey and warm paper. Blue is the ballpoint ink of the handwritten asides and the checking state. Red and amber are state colours only. Every colour is an OKLCH token on `:root` in `src/index.css`.
 
-### Neutral Palette (Cool Slate)
+### Primary
+- **Emerald Act** (`act`, oklch(0.47 0.098 165)): The action colour. Tab links, the memo title band, the hanging plate in the Merespons state and the Web and Mobile primary tabs. White text on it is 6.48:1.
+- **Emerald Brand** (`brand`, oklch(0.596 0.127 163)): The reference emerald (#059669). Used for the awning's first stripe and the planter leaves. Decorative, not text.
+- **Emerald Deep** (`deep`, oklch(0.36 0.075 165)): The sign board, the rail, the frame of each notice plate, the papan top border and the planter pots.
+- **Emerald Sky** (`sky`, oklch(0.95 0.02 165)): The hero sky band and the page background of the top section. Ink on sky is 15.07:1.
 
-| Role              | Token                | Hex       | Usage |
-| ----------------- | -------------------- | --------- | ----- |
-| Main / Background | `--color-background` | `#f8fafc` | Page field |
-| Surface / Card    | `--color-card-bg`    | `#ffffff` | Cards and health band |
-| Foreground / Text | `--color-foreground` | `#0f172a` | Headlines, body text, labels |
-| Secondary Text    | `--color-secondary`  | `#475569` | Descriptions, helper text |
-| Muted             | `--color-muted`      | `#94a3b8` | Non-text disabled indicators |
-| Border            | `--color-border`     | `#e2e8f0` | Card borders, dividers |
+### Secondary
+- **Ballpoint Blue** (`blue`, oklch(0.42 0.16 262)): Handwritten asides, circled numbers and the checking state stamp. Blue on paper is 8.62:1.
+- **Checking Blue** (`chk`, oklch(0.45 0.16 262)): The checking plate fill. White on it is 7.67:1.
+- **Signal Red** (`red`, oklch(0.5 0.19 27)): The not-responding plate and stamp. Red on paper is 6.53:1. White on red is 6.62:1.
+- **Amber** (`amber`, oklch(0.48 0.102 72)): The stale stamp. Amber on paper is 6.59:1.
+- **Amber Soft** (`amber-soft`, oklch(0.82 0.15 85)): The stale plate fill, with ink text (9.83:1).
+- **Yellow Memo** (`yellow`, oklch(0.93 0.12 98)): The status memo and the sticky role card. Ink on yellow is 14.17:1. Act on yellow is 5.31:1.
 
-### Accent Palette (Emerald)
+### Neutral
+- **Paper** (`paper`, oklch(0.995 0.003 95)): Notices, role cards, rule cards, strips and flyer body. Ink on paper is 17.07:1, ink-2 on paper is 7.66:1.
+- **Wall** (`wall`, oklch(0.945 0.006 230)): The facade and the page background below the hero. Also the html background.
+- **Pavement** (`pave`, oklch(0.86 0.01 120)): The hero pavement and the footer floor. Pave edge and pave line are its darker tile seam and edge.
+- **Ink** (`ink`, oklch(0.22 0.02 260)): Primary text and focus ring. White on ink is 17.31:1.
+- **Ink Secondary** (`ink-2`, oklch(0.44 0.02 260)): Secondary text, the footer note, the off and unknown stamps. Ink-2 on pave is 5.09:1.
+- **Felt** (`felt`, oklch(0.37 0.06 165)): The notice board surface behind the memo and the papan. Nameplate text on felt is 7.57:1.
+- **Glass** (`glass`, oklch(0.27 0.045 168)): Bay glass, lamp hangers and the notch discs at each end of a tear-off tab. Decorative only, no text sits on it.
+- **Door** (`door`, oklch(0.3 0.06 168)): The door panel. Kick (`kick`, oklch(0.62 0.03 165)) is its foot band; handle (`handle`, oklch(0.9 0.03 165)) is the door pull.
+- **Frame** (`frame`, oklch(0.82 0.008 250)) and **Frame 2** (`frame-2`, oklch(0.6 0.012 250)): Board border, notice-board frame and sills.
+- **Shade** (`shade`, oklch(0.9 0.008 230)) and **Shade 2** (`shade-2`, oklch(0.86 0.01 230)): Awning shade stripes and the footer top border.
+- **Riser** (`riser`, oklch(0.84 0.01 230)) and **Riser Line** (`riser-line`, oklch(0.76 0.01 230)): The window sill riser and its tile lines.
+- **Rule** (`rule`, oklch(0.86 0.01 250)): Row dividers in the notice lists and the key list.
+- **Tape** (`tape`, oklch(0.88 0.06 85 / 0.78)): Masking tape on notices. Translucent, so the paper shows through.
+- **Unknown Grey-Green** (`unk`, oklch(0.55 0.02 165)): The inconclusive plate and the off-switch track. White on unk is 4.80:1. The off-switch track on sky is 4.18:1, and the state is also written as the word "mati".
+- **White** (`white`, oklch(1 0 0)): Text on emerald and red fills, the switch knob, the awning paper stripe.
 
-| Role           | Token                    | Hex       | Usage |
-| -------------- | ------------------------ | --------- | ----- |
-| Primary Action | `--color-accent`         | `#059669` | Brand icon, focus, status indicators |
-| Primary Hover  | `--color-accent-hover`   | `#047857` | Interactive hover states |
-| Accent Strong  | `--color-accent-strong`  | `#047857` | AA-safe text and filled badges |
-| Accent Surface | `--color-accent-surface` | `#ecfdf5` | Ok status, unconfigured icon surface |
+### shadcn aliases
+`background`, `foreground`, `card`, `card-foreground`, `primary`, `primary-foreground`, `muted`, `muted-foreground`, `border` and `ring` alias the tokens above (`--background: wall`, `--foreground: ink`, `--card: paper`, `--primary: act`, `--primary-foreground: white`, `--muted: shade`, `--muted-foreground: ink-2`, `--border: rule`, `--ring: ink`). No shadcn component is imported by the hub, so the aliases are unused on the page.
 
-### Error
+### Gamut and literal values
+- **Gamut-trimmed tokens:** the amber token (oklch(0.48 0.102 72)) and the deep emerald token (oklch(0.36 0.075 165)) are gamut-trimmed, meaning their chroma is held down so they stay within the sRGB range. Do not raise their chroma to match the brand hue.
+- **Literal one-off colours:** a few values are written inline in `storefront.css` and are not tokens: sign inset ring `oklch(0.8 0.06 165)`; plate borders `oklch(0.35 0.12 27)`, `oklch(0.35 0.02 165)`, `oklch(0.5 0.11 72)`, `oklch(0.3 0.1 262)`; hover and pressed fills `oklch(0.42 0.082 165)` and `oklch(0.4 0.08 165)`; the retry hover `oklch(1 0 0 / 0.5)`; the tab top dash `oklch(1 0 0 / 0.8)`; the nameplate `oklch(0.9 0.02 165)`; pin `oklch(0.52 0.01 250)` and `oklch(0.88 0.006 250)`; shadow inks `oklch(0.15 0 0 / 0.4)`, `oklch(0.1 0 0 / 0.55 to 0.6)`; tape shadow `oklch(0.5 0.04 85 / 0.25)`; glint `oklch(1 0 0 / 0.07)`. They are recorded here so they are not mistaken for new tokens.
+- **Theme colour:** `index.html` sets `theme-color` to `#e3f3eb`, a hex approximation of the sky token. It is not the normative value.
 
-| Role             | Hex       | Usage |
-| ---------------- | --------- | ----- |
-| Error background | `#fef2f2` | Health error state |
-| Error border     | `#fecaca` | Health error border |
-| Error text       | `#b91c1c` | Health error text |
-| Error dot        | `#ef4444` | Health error indicator |
+### Contrast (measured, all 25 pairs pass)
 
-**The Tonal-Grade Rule.** Structural elements use the slate scale. Emerald remains the only brand accent; red is reserved for errors.
+| Pair | Ratio | Use |
+|---|---|---|
+| ink on paper | 17.07:1 | notice text |
+| ink-2 on paper | 7.66:1 | secondary notice text |
+| ink on sky | 15.07:1 | headline, focus ring |
+| ink on pave | 11.34:1 | pavement hint (25px Kalam) |
+| ink-2 on pave | 5.09:1 | footer note |
+| white on act | 6.48:1 | tab label, plate |
+| white on act hover | 8.10:1 | tab hover |
+| white on act pressed | 8.84:1 | tab pressed |
+| white on red | 6.62:1 | not-responding plate |
+| white on unk | 4.80:1 | inconclusive plate |
+| white on chk | 7.67:1 | checking plate |
+| ink on amber-soft | 9.83:1 | stale plate |
+| ink on yellow | 14.17:1 | memo |
+| act on yellow | 5.31:1 | memo link text |
+| red on paper | 6.53:1 | stamp |
+| amber on paper | 6.59:1 | stamp |
+| blue on paper | 8.62:1 | aside, numbers |
+| blue on yellow | 7.15:1 | sticky card aside |
+| white on ink | 17.31:1 | flyer heading |
+| nameplate on felt | 7.57:1 | nameplate |
+| white on deep | 10.47:1 | sign |
+| act switch track on sky | 5.64:1 | switch on (non-text) |
+| unk switch track on sky | 4.18:1 | switch off (non-text, also labelled "mati") |
+| ink focus ring on sky | 15.07:1 | focus (non-text) |
+| ink focus ring on paper | 17.07:1 | focus (non-text) |
 
 ## Typography
 
-**Display Font:** Geist Sans (`var(--font-sans), system-ui, sans-serif`)
-**Label/Mono Font:** System monospace stack for health timestamps and keyboard keycaps.
+**Display Font:** Gabarito (fallback `system-ui, sans-serif`). Self-hosted, latin subset, variable 400 to 900.
+**Body Font:** Courier Prime (fallback `ui-monospace, monospace`). Self-hosted, latin subsets at 400 and 700.
+**Hand Font:** Kalam (fallback `cursive`). Self-hosted, latin subsets at 400 and 700.
 
-| Scale    | Size                                      | Weight | Usage |
-| -------- | ----------------------------------------- | ------ | ----- |
-| Display  | `clamp(1.85rem, 5vw, 3rem)`              | 700    | Hero headline |
-| Headline | `1.5rem`                                  | 600    | Client card titles |
-| Body     | `0.875rem`                                | 400    | Card descriptions, health guidance |
-| Label    | `0.75rem`                                  | 500    | Badges, footer, health status |
-| Mono     | `0.75rem`, tabular figures                | 400    | Health timestamp and keyboard keys |
+**Character:** Gabarito is a heavy grotesque for the sign and titles. Courier Prime is the typewriter for notice text and the body. Kalam is the ballpoint hand for asides and the hint. Three faces, each with a single job.
+
+### Hierarchy
+- **Display** (900, 49px, line-height 1.06, letter-spacing -0.015em): The H1 "Pilih aplikasi sesuai peran Anda." Clamps to 40px below 1200 px and to 34px below 720 px.
+- **Sign name** (900, 61px, line-height 1, letter-spacing 0.03em): "KOPDIG" on the sign board. Clamps to 40px below 720 px.
+- **Headline** (900, 39px, line-height 1, letter-spacing -0.01em): Notice titles and the papan rules heading.
+- **Title** (900, 25px, line-height 1.1): Role card titles.
+- **Flyer heading** (900, 20px, line-height 1.2, letter-spacing 0.2em, uppercase): Flyer header on ink.
+- **Plate word** (900, 16px, line-height 1.15, letter-spacing 0.05em): The state word on the hanging plate and the stamps (900, 16px, letter-spacing 0.07em, uppercase).
+- **Tab label** (800, 16px, line-height 1, letter-spacing 0.03em): Tear-off tab text.
+- **Strip heading** (800, 14px, line-height 1.2, letter-spacing 0.22em, uppercase): Section labels on the papan.
+- **Frame plate** (900, 30px, letter-spacing 0.16em): "KOPDIG" on the notice board frame. 24px below 720 px.
+- **Body** (Courier 400, 16px, line-height 1.5): Lead and body copy. Measure is capped at 24ch for the lead.
+- **Notice text** (Courier 400, 14px, line-height 1.35 to 1.45): Notice bullets, memo text, role text and rule text.
+- **Label** (Courier 700, 12px, line-height 1.2): Notice "need" line with its icon.
+- **Hand** (Kalam 400, 25px, line-height 1.2): Pavement hint, role "go" line, circled numbers.
+- **Help note** (Kalam 400, 31px, line-height 1.25): The help card.
+- **Lead hand** (Kalam 400, 20px, line-height 1.2): The status-reading note.
+- **Key chip** (Courier 700, 14px): The keyboard key glyphs, in 28px boxes.
+
+Weights actually used: Gabarito 700, 800, 900. Courier Prime 400, 700. Kalam 400, 700.
+
+Literal sizes used in `storefront.css`: 11, 12, 14, 16, 20, 24, 25, 30, 31, 34, 39, 40, 49, 61 px. The 11, 24, 30, 34 and 40 values are the responsive or secondary sizes that the first list leaves out.
+
+Tracking values used: -0.015em, -0.01em, 0.02em, 0.03em, 0.04em, 0.05em, 0.07em, 0.08em, 0.14em, 0.16em, 0.18em, 0.2em, 0.22em, 0.26em. Uppercase is applied only to stamps, plates, flyer heading, strips, board title, notice "for" line, sign sub and key labels.
+
+### Named Rules
+**The Three Faces Rule.** Gabarito is for the sign, titles and tab labels. Courier is for typed text. Kalam is for handwriting only.
 
 ## Layout
 
-Centered `max-w-5xl` (1024px) container. Page uses `px-6 py-8`, widening to `sm:px-10 sm:py-12` and `lg:py-14`. Header and hero are left-aligned. Three equal-height cards use one column below 768px and three columns at `md`. Role chips wrap above the grid. Health status sits in a full-width band below the cards; footer closes the page.
+The layout is a single page of three bands: the hero (sky band with titleblock, sign, switch, awning, bays and pavement), the papan (felt notice board), and the footer floor with planters. The container is `min(1328px, 100% - 32px)` at the full tier, centred. Spacing values are literal; no spacing tokens exist.
+
+**Observed spacing values (px):** 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 31, 34, 36, 40, 44, 52, 56, 96, 100 (gaps, paddings and the bay offset).
+
+Breakpoints (from `storefront.css`):
+
+| Query | Changes |
+|---|---|
+| base (1200 px and up) | Hero min-height 900px. Top band 238px high. Titleblock absolute at top 34px. Shortcut switch absolute at top 40px right. Sign absolute at top 142px, 700px wide, 96px high. Plate hangs absolute at top 98px. Bays: 252px board column plus three equal columns, 26px column gap, padding 16px 31px 0 19px. Papan padding 100px 96px 96px. Role cards 260px wide in a wrapping row. Rules block and flyer in a 1fr and 360px grid. Floor 172px high with padding 56px 96px 0 176px. |
+| max-width 1199 px | H1 40px. Top band auto height with a two-column grid (title, switch). Sign moves below the top band (relative, 40px top margin, full-width row, centred, width min(700px, 100%)). Board becomes full width and auto height. Memo margin 14px 16px 16px. Plate becomes relative 210px wide, centred. Rules grid collapses to one column. |
+| 1024 to 1199 px | Bays are three equal columns with 26px row gap. |
+| 720 to 1023 px | Bays are one column with 28px row gap, padding 28px 24px 40px. Board and bays are full width up to 520px, centred. Role cards grow to flex 1 1 200px, max 300px. |
+| max-width 719 px | Hero min-height 0. Everything stacks. Sign is full width with min-height 96px and padding 18px 24px. Lamps hidden. Sign name 40px. Sign sub 11px, nowrap. H1 34px. Bays one column, padding 28px 16px 40px. Board max 440px. Bay max 560px. Pavement auto height. Hint static at 20px. Papan padding 56px 16px 48px. Pend cones hidden. Frame border 8px. Rules and role grids one column. Floor padding 40px 20px 0. Planters hidden. |
+| pointer: coarse | Key chips and the pavement hint hidden. Tab key glyphs and the retry key glyph hidden. Rules card one column. |
+| hover: hover | Hover lift and tab and retry hover fills apply only here. |
+| prefers-reduced-motion: reduce | See Motion. |
+
+The 1023 and 1024 boundary is a deliberate gap between the stacked and three-bay layouts. The 719 and 720 boundary separates phone from tablet.
 
 ## Elevation & Depth
 
-**Flat at rest, emerald-tinted lift on active cards.** Active card hover applies `translateY(-3px)` with two shadow tiers: `--shadow-depth-hover` (`0 14px 30px -10px rgba(5, 150, 105, 0.22)`) and `--shadow-depth-lift` (`0 20px 40px -15px rgba(15, 23, 42, 0.10)`). Inactive cards remain flat. The health band uses a subtle `shadow-sm`.
+Depth comes from contact shadows and rotation, not from layered glass. Surfaces are paper, board or felt. Paper notices, memo, strips and cards cast two shadows: a 1px tight contact line and a larger blurred drop, offset down and with a negative spread so the drop hugs the paper edge. The sign uses an inset ring rather than a drop. Nothing uses a hard offset shadow.
 
-**Emerald-Lift Rule:** Shadows mark interaction, not static elevation. Active card shadows carry an emerald tint; avoid generic gray shadows for interactive lift.
+### Shadow Vocabulary
+- **Paper notice rest** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.55)`): Notices at rest.
+- **Paper notice lifted** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6)`): Notice on hover or focus-within, paired with a 3px upward translate.
+- **Memo** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 7px 10px -6px oklch(0.1 0 0 / 0.55)`): The yellow status memo.
+- **Card** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.6)`): Role, rule, flyer and help cards.
+- **Strip** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 5px 8px -5px oklch(0.1 0 0 / 0.6)`): Section heading labels on the papan.
+- **Tape** (`box-shadow: 0 1px 1px oklch(0.5 0.04 85 / 0.25)`): Masking tape pieces.
+- **Pin** (`box-shadow: 0 3px 3px -1px oklch(0.1 0 0 / 0.35)`): Push-pin heads on cards.
+- **Sign inset ring** (`box-shadow: inset 0 0 0 12px var(--deep), inset 0 0 0 14px oklch(0.8 0.06 165)`): The sign board edge. This is a ring, not a shadow.
 
-## Shapes and Motion
+### Named Rules
+**The Paper Lifts Rule.** Paper is flat at rest, with a contact line and a soft drop. It lifts by 3px and deepens its drop only on hover or focus-within, and only on hover-capable pointers.
 
-- Cards: `--radius-card` = 18px
-- Icon badges: `--radius-chip` = 10px
-- Health status and role chips: full pill radius
-- Active card hover: border tint and 3px lift; cursor-following MagicCard spotlight
-- Card entrance: staggered BlurFade upward entrance
-- Hero: GSAP letter reveal
-- Smooth scrolling: Lenis
-- Header brand icon: animated ShineBorder; brand label uses AnimatedShinyText
+## Shapes
 
-### Ambient Background
+Square paper, round hardware. Paper notices, tabs, memo, cards, strips and the frame plate have a radius of 0. The corners that are rounded are the ones that imitate hardware: the bay frame (8px), the board (6px), the glass (3px), the hanging plate (12px), the sign board (12px), the switch track (13px, half its 26px height, so it reads as a pill without a 999px value), the knob and pins (50%), and the circled numbers (50%). Keys use 5px and key glyphs in the flyer use 4px.
 
-- `HeroMesh`: Three.js wireframe icosahedron, ambient slow rotation, decorative and non-interactive
-- `AnimatedGridPattern`: animated emerald grid pattern
-- Two CSS glow orbs, one with gentle float animation
-- `NoiseTexture`: subtle SVG `feTurbulence` texture
-- All layers are decorative, pointer-inert, and hidden from assistive technology. Reduced-motion users do not get the mesh, grid, noise, or animated effects; the background field and static orbs remain.
+Tape is a translucent rectangle (58 by 20px) rotated 38 degrees at each top corner. Pins are 18px circles. The awning is a scalloped SVG tile of 121.727px repeat. The pendant cones above the papan are two small trapezoids on 4px cords.
+
+Notices are rotated between -0.5 and 0.4 degrees. Role cards alternate -0.6 and 0.5 degrees. The memo is rotated 0.5 degrees. The help note is rotated -1.2 degrees. The stamps are rotated -4 degrees, or -2 degrees inside the rules card.
 
 ## Components
 
-### Header
+Each component below is a named element in `src/components/storefront/`.
 
-Emerald 40×40px store icon with animated ShineBorder; "KOPDIG" brand label with subtle shimmer; "Portal Perangkat" subtitle. Desktop/tablet header includes a shortcut toggle (`aria-pressed`) with keycaps `1`, `2`, `3`, `R`. No navigation.
+### Sign (Facade.tsx `Sign`)
+A deep emerald board, 96px high, with the name "KOPDIG" in Gabarito 900 61px and a two-line sub label in Gabarito 700 12px, uppercase, right aligned. Two lamps hang above it: 40px glass hangers with a clipped glass head. Lamps are hidden below 720 px.
 
-### Role Chips
+### Awning (`Awning`)
+A 124px band of a repeating scalloped pattern: emerald stripe, white paper stripe, shade-coloured scallop circles. The pattern is an SVG tile of 121.727 by 124 units.
 
-Three non-interactive pills identify client and audience: Web / Manajemen & kasir, Desktop / Terminal kasir, Mobile / Pemilik & admin. Emerald dot indicates configured URL; muted dot indicates unavailable URL.
+### Bay door and window (`Bay`)
+A bay is a deep frame (12px padding, 8px radius) around glass (3px radius). The door bay has a door panel (78px, door colour, kick band 20px, handle 12px by 52px). The window bay has a sill (10px, frame-2) and a riser (70px, riser colour, with four vertical tile lines and one horizontal line). The door bay holds the Web notice. The window bays hold Desktop and Mobile.
 
-### ClientCard
+### Notice (`Notice`)
+A paper notice. It has two tape pieces, a head row (a 40px circled client key in blue Kalam, and a "need" label with a 16px icon: "Perlu internet" with the wi icon, or "Bekerja offline" with the wo icon), the title (Gabarito 900 39px), the role line (Gabarito 800 12px uppercase), a numbered list of three bullets (Courier 14px, counter in blue), and a tear-off tab at the foot.
 
-Each card is wrapped in MagicCard cursor spotlight and BlurFade entrance animation. Active clients render as native `<a target="_blank" rel="noopener noreferrer">`, with title, icon, keycap, description, and action label ("Buka", "Unduh Penginstal", or "Pasang"). Empty URLs render as static non-interactive `<div>` with "Belum Dikonfigurasi"; no fake link or tab stop. Active cards lift and cast emerald-tinted shadows on hover. Keyboard accelerators announce actions in a polite screen-reader live region.
+- **Configured (link):** The tab is an `a` (48px, emerald act fill, white 800 16px label, 2px dashed top border, 18px glass notches on each end). Its label is the action (Buka, Unduh Penginstal, Pasang), then the action icon, then a screen-reader suffix. Its key glyph (1, 2 or 3) is on the right, hidden on coarse pointers.
+- **Not configured (inert):** The tab is a paragraph, not a link, with a 2px dashed rule border, transparent fill, ink-2 text and two lines: "Belum tersedia." and "Hubungi admin cabang." It is not a tab stop.
 
-### HealthWidget
+### StatePlate (`StatePlate`)
+A hanging plate under the awning. Two 22px ink strings meet a 210px-wide emerald plate with a 3px deep border and 12px radius. It shows "Backend" in small caps and the state word with its icon. It is `aria-hidden` because the memo carries the same word. Fill and border follow the state (see States).
 
-Displayed within a bordered health band. Provides status pill, optional `id-ID` mono timestamp, retry button, and state-specific guidance.
+### InfoBoard memo (`InfoBoard`)
+An aside titled "Informasi" in a 30px emerald band over a felt board (8px frame, 6px radius, 252px wide, 308px high). Inside is a yellow memo, rotated 0.5 degrees, with a pin. The memo holds the title "Status backend", the status stamp inside a polite live region, the check line ("Diperiksa {time}, {ago}." or the lead line), the note line, and the retry button.
 
-- **Loading:** "Memeriksa backend...", disabled retry button, spinning glyph, heartbeat dot.
-- **Auto-fetch disabled:** "Pemeriksaan backend nonaktif" until a manual probe occurs.
-- **Ok:** "Backend terhubung", timestamp, emerald status styling, "Sistem siap melayani transaksi." reassurance.
-- **Error:** "Backend tidak merespons", timestamp, red styling, connection guidance.
-- **Unknown:** "Status backend belum diketahui", timestamp, endpoint/authorization guidance for responses such as 404 or 401.
-- Retry button has accessible name "Periksa ulang status backend" and `aria-keyshortcuts="r"`.
+### StatusStamp (`Stamp.tsx`)
+A double-ruled box (3px double currentColor, or dashed for off), 16px Gabarito 900 uppercase, tracked 0.07em, rotated -4 degrees, with multiply blend. It holds the state icon and the state word. Colour follows the state. The stamp pops in at 200 ms when its state changes.
 
-### Footer
+### Retry button (`InfoBoard`)
+A 44px outlined button (2px ink border, Courier 700 14px), with the re icon, "Periksa ulang" and a key glyph R. Disabled while loading through `aria-disabled` (opacity 0.6, cursor progress). Clicks are ignored while busy.
 
-Centered copyright line, current year, KOPDIG Hub Portal, emerald dot, subtle emerald hairline border. No navigation or build-version labels.
+### Titleblock (`Header.tsx`)
+The H1 "Pilih aplikasi sesuai peran Anda." in Gabarito 900 49px, and a lead line in Courier 16px, 24ch measure: "Desktop bekerja offline saat koneksi terputus."
+
+### ShortcutSwitch (`Header.tsx`)
+A switch button (`role="switch"`, 44px tall, label "Pintasan keyboard", state word "aktif" or "mati") with a 44 by 26px track and a 20px knob. The track is emerald act when on and unk when off. Four key chips (1, 2, 3, R) sit beside it. They dim to 35% opacity when shortcuts are off. Chips are hidden on coarse pointers.
+
+### Pavement (`Facade.tsx` `Pavement`)
+A 120px paving band with 120px tile lines and a 10px pave-edge strip on top. The handwritten hint "Tekan 1, 2, atau 3 untuk membuka." sits 46px from the top, left of centre. It is shown only when shortcuts are on and at least one client has a URL.
+
+### Floor with planters (`Floor`)
+A footer with a 14px shade-2 top border, pave fill, 172px height and a 14px ink-2 Courier note: "© {year} KOPDIG. Koperasi Digital." Two 80 by 140px planters flank it, each a deep pot with three brand-green circles. Planters are hidden below 720 px. The footer is the page's `footer` landmark.
+
+### NoticeBoard strips (`NoticeBoard.tsx`, the papan)
+A felt notice board under a 12px deep top border, with pendant cones above it. It has a 14px frame in the frame colour around felt, with a frame plate in emerald act ("KOPDIG" and "Papan informasi"). Sections use strip headings: "Siapa membuka apa" and "Pintasan dan status".
+
+### Role cards
+Four paper cards with a pin each: Kasir, Admin dan kasir senior, Pemilik dan pengelola, Anggota koperasi. Each has a title (Gabarito 900 25px), a line of text (Courier 14px) and a "go" line in Kalam 25px blue with circled numbers. The fourth card is sticky, yellow, and reads "pilih satu". Cards alternate rotation and offset.
+
+### Rules card
+A paper card titled "Membaca status" with a Kalam note that changes with the auto-fetch flag. It lists the six states in a two-column grid, each numbered in blue Kalam with its stamp and one line of guidance. Those six stamps are a legend, not live state.
+
+### Flyer
+A paper card with an ink heading band ("Pintasan keyboard", white on ink), a key list (keys 1, 2, 3, R with their actions, Courier 700 16px, rule dividers) and a short note. Below it, four vertical slits show the same keys, with dashed ink dividers.
+
+### Help note
+A yellow card rotated -1.2 degrees, with Kalam 31px blue text: "Status tidak membaik setelah periksa ulang? Hubungi admin cabang."
+
+### Nameplate
+A Gabarito 700 12px uppercase line, tracked 0.18em, in light emerald (oklch 0.9 0.02 165) on felt: "Papan informasi KOPDIG". Aligned to the right on wide screens and left on phones.
+
+### States
+
+The six health states come from `src/lib/health-view.ts`. The memo shows the stamp, the check line and the note. The hanging plate shows the same word.
+
+| Key | Word | Icon | Stamp colour | Plate fill and text | Memo lead | Memo note |
+|---|---|---|---|---|---|---|
+| chk | Memeriksa | re (arrows) | blue | chk fill, white | "Menunggu jawaban backend." | "Paling lama 5 detik." |
+| off | Belum diperiksa | ci (dashed circle) | ink-2, dashed box | paper fill, ink text, dashed border | "Belum ada hasil." (auto on) or "Pemeriksaan otomatis mati." (auto off) | "Tekan Periksa ulang." |
+| old | Sudah lama | cl (clock) | amber | amber-soft fill, ink text | none (check line shows) | "Tekan Periksa ulang." |
+| ok | Merespons | ok (tick) | act | act fill, white | none (check line shows) | "Tidak diperbarui otomatis." |
+| bad | Tidak merespons | x (cross) | red | red fill, white | none (check line shows) | "Periksa koneksi, lalu coba lagi." |
+| unk | Belum pasti | q (question) | ink-2 | unk fill, white | none (check line shows) | "Hubungi admin cabang." |
+
+When a check exists, the memo line reads "Diperiksa {HH.MM}, {ago}." The ago text is "baru saja", "{n} menit lalu", "{n} jam lalu" or "{n} hari lalu". A result older than 5 minutes is `old`, whatever its status.
+
+**Notice states:** configured link at rest (act tab); hover (tab fill oklch 0.42 0.082 165, hover-capable pointers only); pressed (tab translates 2px, fill oklch 0.4 0.08 165, for 380 ms after a keyboard or mouse launch); focus-visible (white 3px outline with 6px ink halo); inert box (dashed, no hover, no link); notice hover or focus-within (paper lifts 3px; sibling notices in the same row dim to 78% opacity on hover-capable pointers).
+
+**Shortcut switch states:** on (act track, knob right, word "aktif", chips at full opacity); off (unk track, knob left, word "mati", chips at 35%); focus-visible (same focus ring).
+
+**Retry states:** idle; hover (white 50% fill, hover-capable pointers only); active (2px translate); busy (aria-disabled, 60% opacity, progress cursor); focus-visible.
+
+## Iconography
+
+Eleven stroke icons, one family, drawn on a 24-unit grid. Each is an inline SVG with `fill: none`, `stroke: currentColor`, `stroke-width: 2.2`, round caps and round joins, 20px by default and 16px in notice "need" lines. Icons are `aria-hidden` and never stand alone.
+
+| Name | Used for |
+|---|---|
+| ok | Merespons stamp and plate |
+| re | Memeriksa stamp and plate; retry button |
+| x | Tidak merespons stamp and plate |
+| q | Belum pasti stamp and plate |
+| cl | Sudah lama stamp and plate (clock) |
+| ci | Belum diperiksa stamp and plate (dashed circle) |
+| wi | "Perlu internet" need label (wifi) |
+| wo | "Bekerja offline" need label (wifi with slash) |
+| up | Buka tab (arrow out) |
+| dl | Unduh Penginstal tab (arrow down) |
+| ph | Pasang tab (phone) |
+
+No glyph icons (emoji or font icons) are used.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use emerald act (`act`) for every action fill, and only for actions and the state "Merespons".
+- **Do** pair every state colour with its icon and its word, at the stamp and at the plate.
+- **Do** keep launch targets as paper notices with tear-off tabs.
+- **Do** use the Courier type for notice text and the Kalam hand for asides only.
+- **Do** keep the one-stroke icon weight (2.2, round caps and joins) for any new icon.
+- **Do** write visible copy in Indonesian with `id-ID` time format (for example 14.32).
+
+### Don't:
+- **Don't** make an unconfigured client a link or a tab stop. Render the inert box.
+- **Don't** let a state colour stand alone. The word and icon always appear with it.
+- **Don't** put minutes in the live state word. Only the word is announced.
+- **Don't** add a dark theme. The hub is light only.
+- **Don't** introduce a second brand hue. Blue, red and amber are ink and state colours.
+- **Don't** claim that an app works. The page reports when a check ran and what it saw.
+- **Don't** use em or en dashes in visible text. Use periods, commas or colons.
+- **Don't** call the desktop client "klien". Use "aplikasi".
+
+## Motion
+
+Durations in use: 180 ms for state, press and hover changes (switch track and knob, key chip opacity, retry fill and translate, tab fill and translate, plate fill and text); 200 ms for notice lift (translate, opacity, box-shadow) and the stamp pop (scale 1.25 and rotate to -4 degrees, opacity 0 to 1). The JavaScript pressed flash lasts 380 ms. The clock re-renders the check age every 60 seconds from the local clock, with no request.
+
+Easing token: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`, used for every transition and the stamp animation. There is no other easing.
+
+Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover fill, notice lift and sibling dim. Pressed states (`.is-pressed` and `:active`) apply to every pointer.
+
+**Reduced motion** (`prefers-reduced-motion: reduce`): transitions and animations are set to none on notices, tabs, plates, retry, switch track and knob, key chips and the stamp pop. Hover and press translates are removed. Colour and opacity changes that a user needs to read still happen at once. Status changes stay perceivable without animation.
+
+## Interaction and Keyboard
+
+- **Keys 1, 2 and 3** activate the Web, Desktop and Mobile clients. If the client has a link, the link is clicked. Otherwise the page announces "belum tersedia".
+- **R** retries the health check when no check is running.
+- **Ignored keydowns:** repeats, already prevented events, any modifier (meta, ctrl, alt, shift), and editable targets (input, textarea, select, contentEditable).
+- **Shortcuts on or off:** the switch turns all keys off. With shortcuts off, `aria-keyshortcuts` is removed from the tabs and retry.
+- **Focus ring:** `:focus-visible` shows a 3px white outline with a 6px ink halo on every interactive element.
+- **Tap targets:** tab 48px high (min 48px for the inert box), retry 44px, switch 44px.
+- **Keyboard order (DOM order):** shortcut switch, retry, Web tab, Desktop tab, Mobile tab. The papan below has no focusable items.
 
 ## Accessibility
 
-- Root document uses `lang="id"`; visible product text is Indonesian.
-- Active cards are native links; unconfigured cards are static non-interactive elements.
-- Keyboard users can tab to active links and retry button. Shortcuts `1`/`2`/`3` launch clients; `R` retries health. Header toggle disables shortcuts; shortcuts ignore modified keys, repeated keydowns, and text-entry targets.
-- Polite live region announces client launches and unconfigured clients. Health status uses `role="status"` and `aria-live="polite"`.
-- Visible focus outline: 2px emerald, 3px offset.
-- Reduced motion is respected via `useReducedMotion`, CSS reduced-motion rules, and reduced-motion checks in Lenis and HeroMesh. GSAP reveal, mesh, grid animation, and noise texture are skipped; card/control transforms are removed. Health loading heartbeat remains slow and opacity-led to indicate an in-flight request.
-- Use `--color-accent-strong` (`#047857`) for text and filled badges; `#059669` is reserved for non-text accents and focus.
+- **Live regions:** a visually hidden polite, atomic region carries launch and unavailable messages ("Membuka {title} di tab baru." and "{title} belum tersedia. Hubungi admin cabang."). Each message uses a new keyed node, so a repeat is announced again. The memo stamp is a polite status region that carries only the state word.
+- **Heading order:** one H1 (hero title). H2 for "Informasi", each notice title, "Siapa membuka apa", "Pintasan dan status", the papan frame. H3 for memo title, role cards, rules card and flyer heading.
+- **Landmarks:** `main` (hero section, papan section, live region), `section` with labels (hero, papan, rows), `aside` (Informasi board), `footer` (floor).
+- **Hidden decoration:** all SVG art, pins, tapes, planters, lamps, plates and key chips in the switch are `aria-hidden`.
+- **Coarse pointers:** key chips, pavement hint, tab key glyphs and retry key glyph are hidden, because keyboard hints do not apply to touch. The shortcut switch stays so shortcuts can be turned off (WCAG 2.1.4, touch-primary devices).
+- **Reduced motion:** see Motion.
+- **Contrast:** see the table in Colors. Non-text parts (switch track, focus ring) meet 3:1.
+- **Status by more than colour:** every state has an icon and a word.
 
-## Build and Bundle
+## Copy
 
-Production build reported JavaScript at approximately 964.26 kB raw / 281.24 kB gzip, and CSS at approximately 36.51 kB raw / 7.77 kB gzip. Three.js remains in the bundle for the ambient wireframe mesh. No code splitting or lazy loading is configured.
+- **Language:** Indonesian throughout. `lang="id"` on the document.
+- **Times:** `id-ID` locale, `hour` and `minute` two-digit, so 14:32 renders as "14.32".
+- **No em or en dashes** in visible text.
+- **Word choice:** "aplikasi" for the apps. The desktop action is "Unduh Penginstal". Client role labels are "Untuk Manajemen & kasir", "Untuk Terminal kasir" and "Untuk Pemilik & admin".
+- **State words (exact):** Memeriksa, Belum diperiksa, Sudah lama, Merespons, Tidak merespons, Belum pasti.
+- **Switch words:** aktif, mati.
+- **Check line:** "Diperiksa {HH.MM}, {ago}." with ago as "baru saja", "{n} menit lalu", "{n} jam lalu" or "{n} hari lalu".
+
+## Known Gaps
+
+1. At 1024 px, the role cards leave an empty right-hand column beside the staggered cards. Cosmetic.
+2. With no client URLs, the pavement shows no key hint, and the notices show the dashed inert box ("Belum tersedia." and "Hubungi admin cabang."). This is the state as shipped.
+3. On touch-primary devices the key chips and the key hint are hidden, but the shortcut switch and the keyboard flyer remain. This is intended for WCAG 2.1.4, and the flyer is still visible on touch screens.
+4. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
+5. Nine superseded visual-layer files remain in the tree but are not imported (ClientCard, HealthWidget, HeroMesh, icons, ui/*).
+6. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
+7. Tested in Chromium only.
+
+## Not Canonized
+
+These shapes exist in the build and are defects under the craft floor. They are not rules for future surfaces:
+- Uppercase, tracked, small labels that behave like kickers or eyebrows: the papan strip headings, the board title band, the notice "for" line and the sign sub line. They are kept as shipped, not as the house style.

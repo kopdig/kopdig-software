@@ -382,7 +382,7 @@ kbd {
   margin: auto 10px;
   padding: 18px 14px 12px;
   background: var(--yellow);
-  box-shadow: 0 1px 0 oklch(0.15 0 0 / 0.4), 0 7px 10px -6px oklch(0.1 0 0 / 0.55);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 7px 10px -6px oklch(0.1 0 0 / 0.55);
   rotate: 0.5deg;
 }
 
@@ -423,7 +423,7 @@ kbd {
   translate: 0 2px;
 }
 
-.retry:disabled {
+.retry[aria-disabled='true'] {
   opacity: 0.6;
   cursor: progress;
 }
@@ -570,7 +570,7 @@ kbd {
   flex-direction: column;
   padding: 14px 20px 0;
   background: var(--paper);
-  box-shadow: 0 1px 0 oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.55);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.55);
   transition: translate 200ms var(--ease-out), opacity 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
 
@@ -593,7 +593,7 @@ kbd {
   width: 58px;
   height: 20px;
   background: var(--tape);
-  box-shadow: 0 1px 0 oklch(0.5 0.04 85 / 0.25);
+  box-shadow: 0 1px 1px oklch(0.5 0.04 85 / 0.25);
 }
 
 .notice__tape--l {
@@ -815,7 +815,7 @@ kbd {
   margin: 0;
   padding: 8px 16px;
   background: var(--paper);
-  box-shadow: 0 1px 0 oklch(0.15 0 0 / 0.4), 0 5px 8px -5px oklch(0.1 0 0 / 0.6);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 5px 8px -5px oklch(0.1 0 0 / 0.6);
   font: 800 14px/1.2 var(--font-display);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -825,7 +825,7 @@ kbd {
   position: relative;
   padding: 26px 22px 22px;
   background: var(--paper);
-  box-shadow: 0 1px 0 oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.6);
+  box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.6);
 }
 
 .pin {
@@ -839,7 +839,7 @@ kbd {
   border: 2px solid oklch(0.52 0.01 250);
   border-radius: 50%;
   background: oklch(0.88 0.006 250);
-  box-shadow: 0 3px 0 -1px oklch(0.1 0 0 / 0.4);
+  box-shadow: 0 3px 3px -1px oklch(0.1 0 0 / 0.35);
 }
 
 .roles {
@@ -1145,18 +1145,18 @@ kbd {
 
 /* Interaction (hover-capable devices only) */
 @media (hover: hover) {
-  .tab:hover {
-    background: oklch(0.42 0.09 165);
+  a.tab:hover {
+    background: oklch(0.42 0.082 165);
   }
 
-  .retry:hover {
+  .retry:hover:not([aria-disabled='true']) {
     background: oklch(1 0 0 / 0.5);
   }
 
   .notice:hover,
   .notice:focus-within {
     translate: 0 -3px;
-    box-shadow: 0 1px 0 oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6);
+    box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6);
   }
 
   .bays:has(.notice:hover) .notice:not(:hover),
@@ -1165,10 +1165,14 @@ kbd {
   }
 }
 
-.tab.is-pressed,
-.tab:active {
+a.tab.is-pressed,
+a.tab:active {
   translate: 0 2px;
-  background: oklch(0.4 0.085 165);
+  background: oklch(0.4 0.08 165);
+}
+
+.tab--off.is-pressed {
+  translate: 0 2px;
 }
 
 /* Below the full facade: title left, shortcut switch right, sign centred beneath; the board becomes a strip */
@@ -1204,6 +1208,7 @@ kbd {
     top: auto;
     left: auto;
     transform: none;
+    margin-top: 40px;
   }
 
   .titleblock {
@@ -1235,7 +1240,15 @@ kbd {
   }
 
   .plate-hang {
-    display: none;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 210px;
+    margin: -4px auto 0;
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1260,6 +1273,12 @@ kbd {
     width: 100%;
     max-width: 520px;
     justify-self: center;
+  }
+
+  .role {
+    flex: 1 1 200px;
+    width: auto;
+    max-width: 300px;
   }
 }
 
@@ -1300,6 +1319,7 @@ kbd {
     max-width: none;
     height: auto;
     min-height: 96px;
+    margin-top: 0;
     padding: 18px 24px;
   }
 
@@ -1413,9 +1433,8 @@ kbd {
 
 /* A pointer that is not a mouse: no shortcut hints, no keyboard-only flyer */
 @media (pointer: coarse) {
-  .keys,
-  .hint,
-  .flyer {
+  .keys__chips,
+  .hint {
     display: none;
   }
 

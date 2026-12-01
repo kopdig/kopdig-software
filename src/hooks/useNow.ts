@@ -5,8 +5,17 @@ export function useNow(intervalMs: number): number {
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), intervalMs)
-    return () => window.clearInterval(id)
+    const tick = () => setNow(Date.now())
+    const id = window.setInterval(tick, intervalMs)
+    // A backgrounded or sleeping tab resumes with the true time, not up to a minute later.
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') tick()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [intervalMs])
 
   return now

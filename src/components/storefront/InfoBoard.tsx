@@ -4,10 +4,11 @@ import { StatusStamp } from './Stamp'
 
 interface InfoBoardProps {
   view: HealthView
+  shortcutsOn: boolean
   onRetry: () => void
 }
 
-export function InfoBoard({ view, onRetry }: InfoBoardProps) {
+export function InfoBoard({ view, shortcutsOn, onRetry }: InfoBoardProps) {
   const busy = view.key === 'chk'
   return (
     <aside className="board" aria-labelledby="board-title">
@@ -38,10 +39,10 @@ export function InfoBoard({ view, onRetry }: InfoBoardProps) {
         <button
           type="button"
           className="retry"
-          onClick={onRetry}
-          disabled={busy}
+          onClick={busy ? undefined : onRetry}
+          aria-disabled={busy}
           aria-label="Periksa ulang status backend"
-          aria-keyshortcuts="r"
+          aria-keyshortcuts={shortcutsOn ? 'r' : undefined}
         >
           <Icon name="re" />
           Periksa ulang
