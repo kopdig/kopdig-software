@@ -182,7 +182,7 @@ The character is printed and handwritten, not decorative. Typed text (Courier Pr
 - Paper, tape, pins and felt as the materials. No gradients on surfaces.
 - Three launch targets, one per device role, each a paper notice.
 - State is shown by colour, icon and word together, never colour alone.
-- Motion is quiet: one authored opening of about 0.85 s per load, a sway of the plate on each new verdict, small 180 ms and 200 ms state changes, and eased wheel scrolling. Reduced motion removes all of it and leaves the finished page.
+- Motion belongs to the objects: an opening of about 1 s per load, each section appearing once as it scrolls into view (papers pinned, stamps landing, notes slapped on), a sway of the plate on each new verdict, small 180 ms and 200 ms state changes, and eased wheel scrolling. Reduced motion removes all of it and leaves the finished page.
 
 **Confirmed rejections:** the centred headline over identical launch cards; a hero picture of a shop; system display faces for titles.
 
@@ -468,9 +468,19 @@ Durations in use: 180 ms for state, press and hover changes (switch track and kn
 
 Easing: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)` for every CSS transition and the stamp animation. GSAP uses `expo.out` for the opening (the same deceleration) and `sine` for the sway. There is no bounce or elastic curve.
 
-**The opening** is the one authored moment: the shop opens. It runs once per load, in a GSAP timeline of about 0.85 s, and never blocks input. The awning rolls down from the rail (`clip-path` inset, 750 ms). The memo and the three notices print from the top down (`clip-path`, 500 ms each, 60 ms apart, starting at 120 ms). The plate fades in at 300 ms, as the awning lands, and sways from 450 ms with a 5 degree amplitude. The header, sign and headline are never animated. It plays once per mount: turning reduced motion off again later does not replay it. Everything is visible by default: the hidden start state is set before the first paint, and every inline style is cleared when the timeline ends, so the finished page is pixel-identical to the page without motion.
+**The opening** is the shop opening for the day. It runs once per load, in a GSAP timeline of about 1 s, and never blocks input. The headline and lead rise 14px and fade in (600 ms, 70 ms apart), the shortcut switch slides in from the right, and the sign switches on from its middle (`clip-path`, 600 ms). The awning rolls down from the rail (`clip-path` inset, 750 ms). The memo and the three notices print from the top down (`clip-path`, 500 ms each, 60 ms apart, starting at 120 ms). The plate fades in at 300 ms, as the awning lands, and sways from 450 ms with a 5 degree amplitude. The pavement hint, when there is one, fades up at 600 ms. It plays once per mount: turning reduced motion off again later does not replay it. Everything is visible by default: the hidden start state is set before the first paint, and every inline style is cleared when the timeline ends, so the finished page is pixel-identical to the page without motion.
 
-**Notices animate only `clip-path`.** GSAP folds the CSS `rotate` and `translate` properties into an inline `transform`, which would stop the hover lift. The clip box reaches 10% past the paper on every side, so tape and shadow are never cut.
+**Notices animate only `clip-path`.** GSAP folds the CSS `rotate` and `translate` properties into an inline `transform`, which would stop the hover lift. The clip box reaches 10% past the paper on every side, so tape and shadow are never cut. The papers on the board have no hover state, so they do move; each one clears every inline style when it has landed, and the stylesheet's rotation takes over again.
+
+**Section appearances.** Every section below the hero appears once, when its item rises above the lowest tenth of the viewport. An IntersectionObserver follows each item, so on a phone the papers appear one at a time. Items that enter together are staggered in reading order (rows top to bottom, left to right within a row), 70 ms apart, capped at 420 ms. Each gesture belongs to its object:
+- The board fades in and rises 26px (800 ms) while its two pendant lamps swing and settle.
+- A section label is pulled out from the left (`clip-path`, 550 ms).
+- A pinned paper (the role cards, the rules card, the flyer) drops 20px a little crooked (600 ms), and its pin is pressed home 200 ms later.
+- The six status stamps in the rules card land one by one after the paper is up (scale 1.35 to 1, 220 ms, 70 ms apart).
+- A sticky note (the yellow role card and the help note) is slapped on: it comes in at 1.14 scale and settles flat (420 ms).
+- The nameplate fades up. The planters grow from their pots (scale 0.78 to 1, 700 ms) and the footer line fades up.
+
+Everything is visible by default, and the hidden start state is set before the first paint. Reduced motion hides nothing. A print shows everything at once. Every reveal clears all of its inline styles when it ends, so the finished page is pixel-identical to the page without motion. The observer follows a label's row, not the label: Chrome counts an element's own `clip-path`, so a fully clipped label would never count as visible.
 
 **The verdict sway** is a damped swing of the plate about its top centre (3.2 degree amplitude, about 0.9 s, five steps on `sine`). It runs on each new state except "Memeriksa", and a new sway replaces one in flight.
 
@@ -480,7 +490,7 @@ Easing: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)` for every CSS transition and
 
 Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover fill, notice lift and sibling dim. The glass pane takes the pointer; the paper inside it lifts. Pressed states (`.is-pressed` and `:active`) apply to every pointer.
 
-**Reduced motion** (`prefers-reduced-motion: reduce`): the opening, the sway and the checking spin do not run, and Lenis is not started. Transitions and animations are set to none on notices, tabs, plates, retry, switch track and knob, key chips and the stamp pop. Hover and press translates are removed. Colour and opacity changes that a user needs to read still happen at once. Status changes stay perceivable without animation.
+**Reduced motion** (`prefers-reduced-motion: reduce`): the opening, the section appearances, the sway and the checking spin do not run, and Lenis is not started. Transitions and animations are set to none on notices, tabs, plates, retry, switch track and knob, key chips and the stamp pop. Hover and press translates are removed. Colour and opacity changes that a user needs to read still happen at once. Status changes stay perceivable without animation.
 
 ## Interaction and Keyboard
 
@@ -521,7 +531,7 @@ Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover
 4. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
 5. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
 6. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
-7. Automation: the opening runs for about 0.85 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce` or wait for the opening to end.
+7. Automation: the opening runs for about 1 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Sections below the hero stay hidden until they scroll into view, so a full-page screenshot taken without scrolling shows the board empty. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce`, or wait for the opening and scroll through the page first.
 
 ## Not Canonized
 

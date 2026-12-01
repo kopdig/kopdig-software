@@ -54,8 +54,14 @@ export function NoticeBoard() {
   return (
     <section className="papan" aria-label="Papan informasi">
       <svg className="pend" viewBox="0 0 1440 104" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
-        <path d="M330 0V54M1110 0V54" />
-        <path className="pend__cone" d="M310 54h40l-8 24h-24zM1090 54h40l-8 24h-24z" />
+        <g className="pend__lamp">
+          <path d="M330 0V54" />
+          <path className="pend__cone" d="M310 54h40l-8 24h-24z" />
+        </g>
+        <g className="pend__lamp">
+          <path d="M1110 0V54" />
+          <path className="pend__cone" d="M1090 54h40l-8 24h-24z" />
+        </g>
       </svg>
       <div className="frame">
         <div className="frame__plate" aria-hidden="true">
