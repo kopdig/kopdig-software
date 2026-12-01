@@ -519,10 +519,9 @@ Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover
 2. With no client URLs, the pavement shows no key hint, and the notices show the dashed inert box ("Belum tersedia." and "Hubungi admin cabang."). This is the state as shipped.
 3. On touch-primary devices the key chips and the key hint are hidden, but the shortcut switch and the keyboard flyer remain. This is intended for WCAG 2.1.4, and the flyer is still visible on touch screens.
 4. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
-5. Nine superseded visual-layer files remain in the tree but are not imported (ClientCard, HealthWidget, HeroMesh, icons, ui/*).
-6. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
-7. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
-8. Automation: the opening runs for about 0.85 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce` or wait for the opening to end.
+5. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
+6. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
+7. Automation: the opening runs for about 0.85 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce` or wait for the opening to end.
 
 ## Not Canonized
 
