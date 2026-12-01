@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CONFIG } from './config'
 import { useHealthStatus } from './hooks/useHealthStatus'
 import { useNow } from './hooks/useNow'
+import { useShopMotion } from './hooks/useShopMotion'
 import { CLIENTS, type ClientKey, type ClientSpec } from './lib/clients'
 import { deriveHealthView } from './lib/health-view'
 import { ShortcutSwitch, Titleblock } from './components/storefront/Header'
@@ -35,6 +36,8 @@ export default function App() {
   const { refetch, loading } = health
   const now = useNow(CLOCK_TICK_MS)
   const view = deriveHealthView(health, CONFIG.ENABLE_HEALTH_FETCH, now)
+  const pageRef = useRef<HTMLElement>(null)
+  useShopMotion(pageRef, view.key)
 
   const [shortcutsOn, setShortcutsOn] = useState(true)
   const [pressedKey, setPressedKey] = useState<ClientKey | null>(null)
@@ -103,7 +106,7 @@ export default function App() {
 
   return (
     <>
-      <main className="page">
+      <main className="page" ref={pageRef}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="top">
             <div className="top__inner">

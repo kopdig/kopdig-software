@@ -29,15 +29,11 @@ kbd {
   font: 700 14px/1 var(--font-type);
 }
 
+/* Phosphor glyphs are filled paths that follow currentColor. */
 .icon {
   flex: none;
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* Hero: sky band over the facade, pavement at the foot */
@@ -471,6 +467,21 @@ kbd {
   animation: stamp-in 200ms var(--ease-out);
 }
 
+/* A check in flight: the arrows turn until a verdict arrives (the rules card stays still). */
+@keyframes icon-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .memo .stamp--chk .icon,
+  .plate--chk .icon,
+  .retry[aria-disabled='true'] .icon {
+    animation: icon-turn 1.1s linear infinite;
+  }
+}
+
 @keyframes stamp-in {
   from {
     opacity: 0;
@@ -634,8 +645,8 @@ kbd {
 }
 
 .need .icon {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .notice__title {
@@ -1153,13 +1164,15 @@ kbd {
     background: oklch(1 0 0 / 0.5);
   }
 
-  .notice:hover,
+  /* The glass pane takes the pointer and never moves; only the paper inside it lifts. A paper
+     that lifted itself would slide out from under a pointer resting on its lower edge. */
+  .bay__glass:hover .notice,
   .notice:focus-within {
     translate: 0 -3px;
     box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6);
   }
 
-  .bays:has(.notice:hover) .notice:not(:hover),
+  .bays:has(.bay__glass:hover) .bay__glass:not(:hover) .notice,
   .bays:has(.notice:focus-within) .notice:not(:focus-within) {
     opacity: 0.78;
   }
@@ -1461,7 +1474,7 @@ a.tab:active {
     animation: none;
   }
 
-  .notice:hover,
+  .bay__glass:hover .notice,
   .notice:focus-within,
   .tab.is-pressed,
   .tab:active,

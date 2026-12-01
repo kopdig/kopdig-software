@@ -182,7 +182,7 @@ The character is printed and handwritten, not decorative. Typed text (Courier Pr
 - Paper, tape, pins and felt as the materials. No gradients on surfaces.
 - Three launch targets, one per device role, each a paper notice.
 - State is shown by colour, icon and word together, never colour alone.
-- Motion is small (180 ms and 200 ms) and only on hover-capable pointers for lift and dim.
+- Motion is quiet: one authored opening of about 0.85 s per load, a sway of the plate on each new verdict, small 180 ms and 200 ms state changes, and eased wheel scrolling. Reduced motion removes all of it and leaves the finished page.
 
 **Confirmed rejections:** the centred headline over identical launch cards; a hero picture of a shop; system display faces for titles.
 
@@ -321,7 +321,7 @@ Depth comes from contact shadows and rotation, not from layered glass. Surfaces 
 
 ### Shadow Vocabulary
 - **Paper notice rest** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.55)`): Notices at rest.
-- **Paper notice lifted** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6)`): Notice on hover or focus-within, paired with a 3px upward translate.
+- **Paper notice lifted** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 14px 16px -8px oklch(0.1 0 0 / 0.6)`): Notice when its glass pane is hovered or the notice has focus-within, paired with a 3px upward translate.
 - **Memo** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 7px 10px -6px oklch(0.1 0 0 / 0.55)`): The yellow status memo.
 - **Card** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 9px 12px -7px oklch(0.1 0 0 / 0.6)`): Role, rule, flyer and help cards.
 - **Strip** (`box-shadow: 0 1px 1px oklch(0.15 0 0 / 0.4), 0 5px 8px -5px oklch(0.1 0 0 / 0.6)`): Section heading labels on the papan.
@@ -330,7 +330,7 @@ Depth comes from contact shadows and rotation, not from layered glass. Surfaces 
 - **Sign inset ring** (`box-shadow: inset 0 0 0 12px var(--deep), inset 0 0 0 14px oklch(0.8 0.06 165)`): The sign board edge. This is a ring, not a shadow.
 
 ### Named Rules
-**The Paper Lifts Rule.** Paper is flat at rest, with a contact line and a soft drop. It lifts by 3px and deepens its drop only on hover or focus-within, and only on hover-capable pointers.
+**The Paper Lifts Rule.** Paper is flat at rest, with a contact line and a soft drop. It lifts by 3px and deepens its drop only when its glass pane is hovered or it has focus-within, and only on hover-capable pointers. The glass pane takes the pointer and never moves, so the paper cannot slide out from under a pointer resting on its lower edge.
 
 ## Shapes
 
@@ -354,7 +354,7 @@ A 124px band of a repeating scalloped pattern: emerald stripe, white paper strip
 A bay is a deep frame (12px padding, 8px radius) around glass (3px radius). The door bay has a door panel (78px, door colour, kick band 20px, handle 12px by 52px). The window bay has a sill (10px, frame-2) and a riser (70px, riser colour, with four vertical tile lines and one horizontal line). The door bay holds the Web notice. The window bays hold Desktop and Mobile.
 
 ### Notice (`Notice`)
-A paper notice. It has two tape pieces, a head row (a 40px circled client key in blue Kalam, and a "need" label with a 16px icon: "Perlu internet" with the wi icon, or "Bekerja offline" with the wo icon), the title (Gabarito 900 39px), the role line (Gabarito 800 12px uppercase), a numbered list of three bullets (Courier 14px, counter in blue), and a tear-off tab at the foot.
+A paper notice. It has two tape pieces, a head row (a 40px circled client key in blue Kalam, and a "need" label with an 18px icon: "Perlu internet" with the wi icon, or "Bekerja offline" with the wo icon), the title (Gabarito 900 39px), the role line (Gabarito 800 12px uppercase), a numbered list of three bullets (Courier 14px, counter in blue), and a tear-off tab at the foot.
 
 - **Configured (link):** The tab is an `a` (48px, emerald act fill, white 800 16px label, 2px dashed top border, 18px glass notches on each end). Its label is the action (Buka, Unduh Penginstal, Pasang), then the action icon, then a screen-reader suffix. Its key glyph (1, 2 or 3) is on the right, hidden on coarse pointers.
 - **Not configured (inert):** The tab is a paragraph, not a link, with a 2px dashed rule border, transparent fill, ink-2 text and two lines: "Belum tersedia." and "Hubungi admin cabang." It is not a tab stop.
@@ -416,29 +416,29 @@ The six health states come from `src/lib/health-view.ts`. The memo shows the sta
 
 When a check exists, the memo line reads "Diperiksa {HH.MM}, {ago}." The ago text is "baru saja", "{n} menit lalu", "{n} jam lalu" or "{n} hari lalu". A result older than 5 minutes is `old`, whatever its status.
 
-**Notice states:** configured link at rest (act tab); hover (tab fill oklch 0.42 0.082 165, hover-capable pointers only); pressed (tab translates 2px, fill oklch 0.4 0.08 165, for 380 ms after a keyboard or mouse launch); focus-visible (white 3px outline with 6px ink halo); inert box (dashed, no hover, no link); notice hover or focus-within (paper lifts 3px; sibling notices in the same row dim to 78% opacity on hover-capable pointers).
+**Notice states:** configured link at rest (act tab); hover (tab fill oklch 0.42 0.082 165, hover-capable pointers only); pressed (tab translates 2px, fill oklch 0.4 0.08 165, for 380 ms after a keyboard or mouse launch); focus-visible (white 3px outline with 6px ink halo); inert box (dashed, no hover, no link); glass pane hover or notice focus-within (paper lifts 3px; sibling notices in the same row dim to 78% opacity on hover-capable pointers).
 
 **Shortcut switch states:** on (act track, knob right, word "aktif", chips at full opacity); off (unk track, knob left, word "mati", chips at 35%); focus-visible (same focus ring).
 
-**Retry states:** idle; hover (white 50% fill, hover-capable pointers only); active (2px translate); busy (aria-disabled, 60% opacity, progress cursor); focus-visible.
+**Retry states:** idle; hover (white 50% fill, hover-capable pointers only); active (2px translate); busy (aria-disabled, 60% opacity, progress cursor, the arrows turn); focus-visible.
 
 ## Iconography
 
-Eleven stroke icons, one family, drawn on a 24-unit grid. Each is an inline SVG with `fill: none`, `stroke: currentColor`, `stroke-width: 2.2`, round caps and round joins, 20px by default and 16px in notice "need" lines. Icons are `aria-hidden` and never stand alone.
+Eleven Phosphor icons (`@phosphor-icons/react`), one family and one weight: `bold`, which sits beside the 800 and 900 display type. Each is imported by itself from `@phosphor-icons/react/dist/csr/<Name>`, so only these eleven ship. They are filled paths that follow `currentColor`, so there is no stroke to style. Size is 20px by default and 18px in notice "need" lines. Icons are `aria-hidden`, `focusable="false"` and never stand alone. The wrapper is `Icon` in `src/components/storefront/icons.tsx`; the short names below are its keys.
 
-| Name | Used for |
-|---|---|
-| ok | Merespons stamp and plate |
-| re | Memeriksa stamp and plate; retry button |
-| x | Tidak merespons stamp and plate |
-| q | Belum pasti stamp and plate |
-| cl | Sudah lama stamp and plate (clock) |
-| ci | Belum diperiksa stamp and plate (dashed circle) |
-| wi | "Perlu internet" need label (wifi) |
-| wo | "Bekerja offline" need label (wifi with slash) |
-| up | Buka tab (arrow out) |
-| dl | Unduh Penginstal tab (arrow down) |
-| ph | Pasang tab (phone) |
+| Name | Phosphor icon | Used for |
+|---|---|---|
+| ok | Check | Merespons stamp and plate |
+| re | ArrowClockwise | Memeriksa stamp and plate; retry button |
+| x | X | Tidak merespons stamp and plate |
+| q | Question | Belum pasti stamp and plate |
+| cl | Clock | Sudah lama stamp and plate |
+| ci | CircleDashed | Belum diperiksa stamp and plate |
+| wi | WifiHigh | "Perlu internet" need label |
+| wo | WifiSlash | "Bekerja offline" need label |
+| up | ArrowUpRight | Buka tab (opens in a new tab) |
+| dl | DownloadSimple | Unduh Penginstal tab |
+| ph | DeviceMobile | Pasang tab |
 
 No glyph icons (emoji or font icons) are used.
 
@@ -449,7 +449,7 @@ No glyph icons (emoji or font icons) are used.
 - **Do** pair every state colour with its icon and its word, at the stamp and at the plate.
 - **Do** keep launch targets as paper notices with tear-off tabs.
 - **Do** use the Courier type for notice text and the Kalam hand for asides only.
-- **Do** keep the one-stroke icon weight (2.2, round caps and joins) for any new icon.
+- **Do** keep Phosphor `bold`, imported one icon at a time, for any new icon.
 - **Do** write visible copy in Indonesian with `id-ID` time format (for example 14.32).
 
 ### Don't:
@@ -466,11 +466,21 @@ No glyph icons (emoji or font icons) are used.
 
 Durations in use: 180 ms for state, press and hover changes (switch track and knob, key chip opacity, retry fill and translate, tab fill and translate, plate fill and text); 200 ms for notice lift (translate, opacity, box-shadow) and the stamp pop (scale 1.25 and rotate to -4 degrees, opacity 0 to 1). The JavaScript pressed flash lasts 380 ms. The clock re-renders the check age every 60 seconds from the local clock, with no request.
 
-Easing token: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`, used for every transition and the stamp animation. There is no other easing.
+Easing: `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)` for every CSS transition and the stamp animation. GSAP uses `expo.out` for the opening (the same deceleration) and `sine` for the sway. There is no bounce or elastic curve.
 
-Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover fill, notice lift and sibling dim. Pressed states (`.is-pressed` and `:active`) apply to every pointer.
+**The opening** is the one authored moment: the shop opens. It runs once per load, in a GSAP timeline of about 0.85 s, and never blocks input. The awning rolls down from the rail (`clip-path` inset, 750 ms). The memo and the three notices print from the top down (`clip-path`, 500 ms each, 60 ms apart, starting at 120 ms). The plate fades in at 300 ms, as the awning lands, and sways from 450 ms with a 5 degree amplitude. The header, sign and headline are never animated. It plays once per mount: turning reduced motion off again later does not replay it. Everything is visible by default: the hidden start state is set before the first paint, and every inline style is cleared when the timeline ends, so the finished page is pixel-identical to the page without motion.
 
-**Reduced motion** (`prefers-reduced-motion: reduce`): transitions and animations are set to none on notices, tabs, plates, retry, switch track and knob, key chips and the stamp pop. Hover and press translates are removed. Colour and opacity changes that a user needs to read still happen at once. Status changes stay perceivable without animation.
+**Notices animate only `clip-path`.** GSAP folds the CSS `rotate` and `translate` properties into an inline `transform`, which would stop the hover lift. The clip box reaches 10% past the paper on every side, so tape and shadow are never cut.
+
+**The verdict sway** is a damped swing of the plate about its top centre (3.2 degree amplitude, about 0.9 s, five steps on `sine`). It runs on each new state except "Memeriksa", and a new sway replaces one in flight.
+
+**Checking** turns the arrows (1.1 s linear loop) on the retry button, the memo stamp and the plate while a check is in flight. The rules-card stamp for "Memeriksa" stays still.
+
+**Scrolling** uses Lenis (`lerp: 0.1`) on the shared GSAP ticker. It eases the wheel only: touch and keyboard scrolling stay native, and the Tab, arrow, page, Home, End and Space keys cancel a wheel glide at once so the browser can move focus and scroll. Lag smoothing is off while Lenis runs and restored when it stops. Lenis starts and stops live as `prefers-reduced-motion` changes.
+
+Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover fill, notice lift and sibling dim. The glass pane takes the pointer; the paper inside it lifts. Pressed states (`.is-pressed` and `:active`) apply to every pointer.
+
+**Reduced motion** (`prefers-reduced-motion: reduce`): the opening, the sway and the checking spin do not run, and Lenis is not started. Transitions and animations are set to none on notices, tabs, plates, retry, switch track and knob, key chips and the stamp pop. Hover and press translates are removed. Colour and opacity changes that a user needs to read still happen at once. Status changes stay perceivable without animation.
 
 ## Interaction and Keyboard
 
@@ -511,7 +521,8 @@ Hover-only rules sit inside `@media (hover: hover)`: tab hover fill, retry hover
 4. Four font files are latin subsets (Gabarito variable 400 to 900; Courier Prime 400 and 700; Kalam 400 and 700), licensed under SIL OFL 1.1. Texts are in `src/assets/fonts/licenses/`.
 5. Nine superseded visual-layer files remain in the tree but are not imported (ClientCard, HealthWidget, HeroMesh, icons, ui/*).
 6. The Desktop wording "Bekerja offline saat koneksi terputus" awaits confirmation from the kopdig-desktop owner.
-7. Tested in Chromium only.
+7. The behaviour suite ran in Chromium only. The opening, Lenis, the hover lift and motion parity were also checked in Firefox 157. WebKit was not tested (it would not launch in the build environment).
+8. Automation: the opening runs for about 0.85 s after load, and the part of a notice that has not printed yet is not hit-testable, so a click on its tab can miss until it has. Lenis eases a wheel gesture for about a second. Test runners should emulate `prefers-reduced-motion: reduce` or wait for the opening to end.
 
 ## Not Canonized
 
