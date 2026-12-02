@@ -1612,8 +1612,6 @@ a.tab:active {
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-shop-ready])
     :is(
-      .titleblock h1,
-      .titleblock .lead,
       .keys,
       .sign,
       .awning,

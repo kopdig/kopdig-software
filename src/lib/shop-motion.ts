@@ -46,7 +46,7 @@ export function stopSway(plate: Element | null) {
 }
 
 /**
- * The shop opens: the header sets, the awning rolls down, the notices print from the top and
+ * The shop opens: the awning rolls down, the notices print from the top and
  * the plate swings. Everything starts from a hidden state set before first paint and every
  * inline style is cleared at the end, so the finished page is the page without motion.
  *
@@ -58,7 +58,6 @@ export function openShop(root: HTMLElement) {
   const plate = find('.plate-hang')[0]
   const tl = gsap
     .timeline({ defaults: { ease: 'expo.out' } })
-    .from(find('.titleblock h1, .titleblock .lead'), { y: 14, opacity: 0, duration: 0.6, stagger: 0.07, clearProps: 'all' }, 0)
     .from(find('.keys'), { x: 12, opacity: 0, duration: 0.5, clearProps: 'all' }, 0.1)
     // The sign switches on from its middle. Its box reaches 70% above, so the lamps stay uncut.
     .fromTo(
