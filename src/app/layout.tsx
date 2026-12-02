@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { connection } from 'next/server'
 import '../index.css'
 import './fonts'
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '@/lib/site'
@@ -29,7 +30,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#e3f3eb', colorScheme: 'light' }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Per-request rendering, so the proxy's CSP nonce reaches Next's own scripts.
+  await connection()
   return (
     <html lang="id">
       <head>
