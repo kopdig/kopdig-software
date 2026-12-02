@@ -227,7 +227,7 @@ A light palette built on one brand hue. Neutrals are cool grey and warm paper. B
 ### Gamut and literal values
 - **Gamut-trimmed tokens:** the amber token (oklch(0.48 0.102 72)) and the deep emerald token (oklch(0.36 0.075 165)) are gamut-trimmed, meaning their chroma is held down so they stay within the sRGB range. Do not raise their chroma to match the brand hue.
 - **Literal one-off colours:** a few values are written inline in `storefront.css` and are not tokens: sign inset ring `oklch(0.8 0.06 165)`; plate borders `oklch(0.35 0.12 27)`, `oklch(0.35 0.02 165)`, `oklch(0.5 0.11 72)`, `oklch(0.3 0.1 262)`; hover and pressed fills `oklch(0.42 0.082 165)` and `oklch(0.4 0.08 165)`; the retry hover `oklch(1 0 0 / 0.5)`; the tab top dash `oklch(1 0 0 / 0.8)`; the nameplate `oklch(0.9 0.02 165)`; pin `oklch(0.52 0.01 250)` and `oklch(0.88 0.006 250)`; shadow inks `oklch(0.15 0 0 / 0.4)`, `oklch(0.1 0 0 / 0.55 to 0.6)`; tape shadow `oklch(0.5 0.04 85 / 0.25)`; glint `oklch(1 0 0 / 0.07)`. They are recorded here so they are not mistaken for new tokens.
-- **Theme colour:** `index.html` sets `theme-color` to `#e3f3eb`, a hex approximation of the sky token. It is not the normative value.
+- **Theme colour:** the `viewport` export in `src/app/layout.tsx` sets `theme-color` to `#e3f3eb`, a hex approximation of the sky token. It is not the normative value.
 
 ### Contrast (measured, all 25 pairs pass)
 

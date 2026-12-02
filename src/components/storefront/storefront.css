@@ -1595,3 +1595,49 @@ a.tab:active {
     translate: none;
   }
 }
+
+/*
+ * The page is rendered on the server and arrives finished; the opening and the section reveals start from a
+ * hidden state that GSAP sets after hydration. Until then these elements are hidden here, so nothing flashes.
+ * useShopMotion sets data-shop-ready on <html> before it builds any tween (GSAP reads the finished state of a
+ * `from` tween from this stylesheet, so this rule must be off by then). If that never happens, the animation
+ * ends after 4 s and the page shows its finished state. Without scripting nothing would lift it, so the root
+ * layout sets --shop-hold to 0s in a <noscript> block. `@media (scripting: enabled)` would say the same in one
+ * line, but Chrome and Edge before 120 and Safari before 17 do not know it and would skip the whole rule.
+ * With reduced motion nothing here applies.
+ * The hold is a clip, not an opacity animation: opacity runs on the compositor, and that left the memo's text
+ * rasterized differently while the opening played.
+ * The list mirrors what openShop and SECTIONS in src/lib/shop-motion.ts hide: change one, change the other.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-shop-ready])
+    :is(
+      .titleblock h1,
+      .titleblock .lead,
+      .keys,
+      .sign,
+      .awning,
+      .memo,
+      .notice,
+      .plate-hang,
+      .hint,
+      .papan .frame,
+      .papan .strip,
+      .papan .role,
+      .papan .flyer,
+      .papan .rules,
+      .papan .help,
+      .papan .nameplate,
+      .floor .planter,
+      .floor__note
+    ) {
+    animation: shop-hold var(--shop-hold, 4s);
+  }
+}
+
+@keyframes shop-hold {
+  from,
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}

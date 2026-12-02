@@ -10,6 +10,12 @@ import { armSections, CALM, openShop, stopSway, sway } from '../lib/shop-motion'
 export function useShopMotion(root: RefObject<HTMLElement | null>, stateKey: HealthKey) {
   // Before paint, so the first frame already shows the unopened shop and nothing flashes.
   useLayoutEffect(() => {
+    // The server-rendered page keeps the unopened shop hidden in CSS until this is set (storefront.css).
+    // It comes first: GSAP reads the finished state of a `from` tween from the stylesheet, so the hiding
+    // rule must be off before any tween is built. It is set for reduced motion too, so a later switch
+    // to full motion never hides the page.
+    const html = document.documentElement
+    html.setAttribute('data-shop-ready', '')
     const el = root.current
     if (!el) return
     const plate = el.querySelector('.plate-hang')
@@ -32,7 +38,10 @@ export function useShopMotion(root: RefObject<HTMLElement | null>, stateKey: Hea
         stopSway(plate)
       }
     })
-    return () => mm.revert()
+    return () => {
+      mm.revert()
+      html.removeAttribute('data-shop-ready')
+    }
   }, [root])
 
   const seen = useRef(stateKey)

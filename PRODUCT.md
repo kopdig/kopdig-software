@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + React 19 + TypeScript + Tailwind CSS 4, with shadcn/ui plumbing (`components.json`, the `@/` path alias, `src/lib/utils.ts`). Bun runs the scripts. Visual libraries are not a product commitment; the redesign decides what the UI needs.
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4, with shadcn/ui plumbing (`components.json`, the `@/` path alias, `src/lib/utils.ts`). Bun runs the scripts. Visual libraries are not a product commitment; the redesign decides what the UI needs.
 
 ## Users
 
@@ -45,7 +45,7 @@ Interaction supports mouse, touch, and keyboard, in Indonesian, with `id-ID` tim
 - Layout must work from 360 to 1920 px wide without horizontal scroll.
 - Language: Indonesian (`lang="id"`), `id-ID` times. No em dashes or en dashes in visible text; use periods, commas, or colons.
 - Light only. No dark theme in MVP scope.
-- Scripts: `bun run typecheck`, `bun run lint`, `bun run build`; the build writes to `dist/`.
+- Scripts: `bun run typecheck`, `bun run lint`, `bun run build`; the build writes to `.next/` and `bun run start` serves it. The home page is prerendered, so it reads without JavaScript.
 
 ## Brand Commitments
 
@@ -56,7 +56,6 @@ Interaction supports mouse, touch, and keyboard, in Indonesian, with `id-ID` tim
 
 ## Evidence on Hand
 
-- `KOPDIG_DEVICE_HUB_PLAN.md`: step-by-step implementation plan for this portal.
 - Existing KOPDIG repositories: `kopdig-web`, `kopdig-desktop`, `kopdig-mobile`, `kopdig-backend` (backend contract and the family design tokens).
 - The pre-redesign DESIGN.md (commit `b91049f`) records that kopdig-web's live CSS is warm stone (`#fafaf9` ground, `#1c1917` text, accent `#92400e`), while its design records say slate and emerald. The hub keeps only the emerald hue.
 
