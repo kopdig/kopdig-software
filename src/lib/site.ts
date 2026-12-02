@@ -7,14 +7,24 @@ function originFromEnv(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim()
   if (explicit) {
     // Fail the build on a malformed value rather than publish a wrong canonical.
+    let url: URL
     try {
-      return new URL(explicit).origin
+      url = new URL(explicit)
     } catch {
       throw new Error(`NEXT_PUBLIC_SITE_URL is not an absolute URL: ${explicit}`)
     }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      throw new Error(`NEXT_PUBLIC_SITE_URL must use http or https: ${explicit}`)
+    }
+    return url.origin
   }
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
   if (host) return `https://${host}`
+  if (process.env.NODE_ENV === 'production') {
+    console.warn(
+      'site: no NEXT_PUBLIC_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL, so the origin is localhost and the hub stays out of search',
+    )
+  }
   return LOCAL_ORIGIN
 }
 
@@ -24,5 +34,6 @@ export const SITE_TITLE = 'KOPDIG: Portal Perangkat'
 export const SITE_DESCRIPTION =
   'Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend.'
 
-// Preview and development deployments are public URLs, so they stay out of search.
-export const IS_INDEXABLE = process.env.VERCEL_ENV !== 'preview' && process.env.VERCEL_ENV !== 'development'
+// Only a real origin is indexable. Preview and development deployments are public URLs and stay out of search.
+export const IS_INDEXABLE =
+  SITE_ORIGIN !== LOCAL_ORIGIN && process.env.VERCEL_ENV !== 'preview' && process.env.VERCEL_ENV !== 'development'
