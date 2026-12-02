@@ -23,3 +23,6 @@ export const SITE_NAME = 'KOPDIG'
 export const SITE_TITLE = 'KOPDIG: Portal Perangkat'
 export const SITE_DESCRIPTION =
   'Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend.'
+
+// Preview and development deployments are public URLs, so they stay out of search.
+export const IS_INDEXABLE = process.env.VERCEL_ENV !== 'preview' && process.env.VERCEL_ENV !== 'development'

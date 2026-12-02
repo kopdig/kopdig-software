@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from 'next'
 import '../index.css'
 import './fonts'
-import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '@/lib/site'
+import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  alternates: { canonical: '/' },
+  alternates: { canonical: SITE_ORIGIN },
+  robots: IS_INDEXABLE ? undefined : { index: false, follow: false },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'id_ID',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: '/',
+    url: SITE_ORIGIN,
   },
   twitter: { card: 'summary', title: SITE_TITLE, description: SITE_DESCRIPTION },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
