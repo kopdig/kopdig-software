@@ -1,16 +1,38 @@
 import type { Metadata, Viewport } from 'next'
+import { connection } from 'next/server'
 import '../index.css'
 import './fonts'
+import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'KOPDIG: Portal Perangkat',
-  description: 'Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend.',
-  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
+  metadataBase: new URL(SITE_ORIGIN),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: SITE_ORIGIN },
+  robots: IS_INDEXABLE ? undefined : { index: false, follow: false },
+  openGraph: {
+    type: 'website',
+    siteName: SITE_NAME,
+    locale: 'id_ID',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_ORIGIN,
+  },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', sizes: '96x96', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#e3f3eb', colorScheme: 'light' }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Per-request rendering, so the proxy's CSP nonce reaches Next's own scripts.
+  await connection()
   return (
     <html lang="id">
       <head>
