@@ -41,7 +41,6 @@ export function InfoBoard({ view, shortcutsOn, onRetry }: InfoBoardProps) {
           className="retry"
           onClick={busy ? undefined : onRetry}
           aria-disabled={busy}
-          aria-label="Periksa ulang status backend"
           aria-keyshortcuts={shortcutsOn ? 'r' : undefined}
         >
           <Icon name="re" />

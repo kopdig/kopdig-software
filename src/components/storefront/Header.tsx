@@ -19,7 +19,6 @@ export function ShortcutSwitch({ on, onToggle }: { on: boolean; onToggle: () => 
         type="button"
         role="switch"
         aria-checked={on}
-        aria-label="Pintasan keyboard"
         className="switch"
         onClick={onToggle}
       >
