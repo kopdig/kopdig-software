@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import './status.css'
 
 // Replaces the root title, so the 404 page has one title tag in Indonesian.
 export const metadata: Metadata = {

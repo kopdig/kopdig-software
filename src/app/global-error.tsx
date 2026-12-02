@@ -1,7 +1,6 @@
 'use client'
 
 import '../index.css'
-import './status.css'
 
 // Replaces the root layout when it fails, so it renders its own html and body.
 export default function GlobalErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {

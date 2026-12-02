@@ -1,7 +1,5 @@
 'use client'
 
-import './status.css'
-
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <main className="status-page">
