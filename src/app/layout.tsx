@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: SITE_ORIGIN,
   },
-  twitter: { card: 'summary', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
 }
 
