@@ -30,9 +30,9 @@ function originFromEnv(): string {
 
 export const SITE_ORIGIN = originFromEnv()
 export const SITE_NAME = 'KOPDIG'
-export const SITE_TITLE = 'KOPDIG: Portal Perangkat'
+export const SITE_TITLE = 'KOPDIG: Portal Aplikasi Web, Desktop, dan Mobile'
 export const SITE_DESCRIPTION =
-  'Portal KOPDIG: satu URL untuk membuka aplikasi Web, Desktop, dan Mobile serta memeriksa status backend.'
+  'Satu halaman untuk membuka aplikasi KOPDIG Web, Desktop, dan Mobile sesuai peran Anda, lalu memeriksa status backend.'
 
 // Only a real origin is indexable. Preview and development deployments are public URLs and stay out of search.
 export const IS_INDEXABLE =
