@@ -2,6 +2,7 @@ export function Titleblock() {
   return (
     <div className="titleblock">
       <h1 id="hero-title">
+        <span className="sr-only">KOPDIG: </span>
         Pilih aplikasi sesuai
         <br />
         peran Anda.

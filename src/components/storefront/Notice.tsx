@@ -29,7 +29,7 @@ export function Notice({ client, pressed, shortcutsOn, onActivate }: NoticeProps
           {need.label}
         </span>
       </div>
-      <h2 className="notice__title">{client.title}</h2>
+      <h2 className="notice__title"><span className="sr-only">Aplikasi </span>{client.title}</h2>
       <p className="notice__for">{client.forRole}</p>
       <ol className="notice__list" role="list">
         {client.bullets.map((item) => (
