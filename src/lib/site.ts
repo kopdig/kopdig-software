@@ -1,3 +1,5 @@
+import { CONFIG } from '../config'
+
 // The public origin and the site facts that metadata, robots, sitemap and JSON-LD all read.
 // Origin order: NEXT_PUBLIC_SITE_URL, then VERCEL_PROJECT_PRODUCTION_URL (a bare host that Vercel
 // always sets, previews included), then localhost for local runs.
@@ -34,6 +36,12 @@ export const SITE_TITLE = 'KOPDIG: Portal Aplikasi Web, Desktop, dan Mobile'
 export const SITE_DESCRIPTION =
   'Satu halaman untuk membuka aplikasi KOPDIG Web, Desktop, dan Mobile sesuai peran Anda, lalu memeriksa status backend.'
 
-// Only a real origin is indexable. Preview and development deployments are public URLs and stay out of search.
+// The hub is not listed until every app link is set, so search never shows empty apps.
+const CLIENTS_READY = [CONFIG.WEB_URL, CONFIG.DESKTOP_URL, CONFIG.MOBILE_URL].every((url) => url.trim().length > 0)
+
+// Only a real origin with all app links is indexable. Preview and development deployments are public URLs and stay out of search.
 export const IS_INDEXABLE =
-  SITE_ORIGIN !== LOCAL_ORIGIN && process.env.VERCEL_ENV !== 'preview' && process.env.VERCEL_ENV !== 'development'
+  CLIENTS_READY &&
+  SITE_ORIGIN !== LOCAL_ORIGIN &&
+  process.env.VERCEL_ENV !== 'preview' &&
+  process.env.VERCEL_ENV !== 'development'
