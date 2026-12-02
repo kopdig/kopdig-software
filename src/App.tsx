@@ -117,6 +117,7 @@ export default function App({ year }: { year: number }) {
             <div className="top__inner">
               <Titleblock />
               <Sign />
+              <img className="brand-mark" src="/kopdig-mark.svg" alt="Logo KOPDIG" width="120" height="120" />
               <ShortcutSwitch on={shortcutsOn} onToggle={toggleShortcuts} />
             </div>
           </div>

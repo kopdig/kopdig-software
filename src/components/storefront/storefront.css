@@ -115,6 +115,22 @@ h3,
   gap: 8px;
 }
 
+/* KOPDIG mark: free space right of the sign. Desktop only, the hero is a grid below 1200 px. */
+.brand-mark {
+  position: absolute;
+  top: 130px;
+  left: calc(50% + 370px);
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+  .brand-mark {
+    display: none;
+  }
+}
+
 .keys__chips kbd {
   color: var(--ink);
   transition: opacity 180ms var(--ease-out);
