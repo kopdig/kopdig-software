@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { connection } from 'next/server'
 import '../index.css'
 import './fonts'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { IS_INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN, SITE_TITLE } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -43,6 +45,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <div id="root">{children}</div>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
