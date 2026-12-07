@@ -1,6 +1,6 @@
 export const CONFIG = {
   /** Web admin/POS dashboard. Replace with the real URL before shipping. */
-  WEB_URL: 'https://kopdig-software.jarsz.dev/',
+  WEB_URL: 'https://staging-kopdig.jarsz.dev/',
   /** Desktop installer/download URL. Replace when ready. */
   DESKTOP_URL: 'https://kopdig-software.jarsz.dev/',
   /** Mobile store/APK download URL. Replace when ready. */
