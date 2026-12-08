@@ -23,8 +23,9 @@ function originFromEnv(): string {
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
   if (host) return `https://${host}`
   if (process.env.NODE_ENV === 'production') {
-    console.warn(
-      'site: no NEXT_PUBLIC_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL, so the origin is localhost and the hub stays out of search',
+    // Fail fast: a localhost canonical in production would silently keep the hub out of search.
+    throw new Error(
+      'site: production build needs NEXT_PUBLIC_SITE_URL or VERCEL_PROJECT_PRODUCTION_URL',
     )
   }
   return LOCAL_ORIGIN
@@ -36,8 +37,22 @@ export const SITE_TITLE = 'KOPDIG: Portal Aplikasi Web, Desktop, dan Mobile'
 export const SITE_DESCRIPTION =
   'Satu halaman untuk membuka aplikasi KOPDIG Web, Desktop, dan Mobile sesuai peran Anda, lalu memeriksa status backend.'
 
-// The hub is not listed until every app link is set, so search never shows empty apps.
-const CLIENTS_READY = [CONFIG.WEB_URL, CONFIG.DESKTOP_URL, CONFIG.MOBILE_URL].every((url) => url.trim().length > 0)
+// The hub is not listed until every app link points at a real app, so search never shows empty or placeholder apps.
+// ponytail: placeholder = staging host or a link back at this hub origin; replace config URLs in Fase 0 to lift this.
+function isAppUrlReady(raw: string): boolean {
+  if (!raw.trim()) return false
+  let url: URL
+  try {
+    url = new URL(raw)
+  } catch {
+    return false
+  }
+  if (url.hostname.includes('staging')) return false
+  if (url.origin === SITE_ORIGIN) return false
+  return true
+}
+
+const CLIENTS_READY = [CONFIG.WEB_URL, CONFIG.DESKTOP_URL, CONFIG.MOBILE_URL].every(isAppUrlReady)
 
 // Only a real origin with all app links is indexable. Preview and development deployments are public URLs and stay out of search.
 export const IS_INDEXABLE =
